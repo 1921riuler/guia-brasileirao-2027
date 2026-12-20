@@ -10,3 +10,5 @@ Página: https://1921riuler.github.io/guia-brasileirao-2027/
 - **Código:** `gerar_tabela.py` lê o PDF e grava o JSON (em `Riuler\fut_data\guia_2027`).
 
 Para atualizar (dia, horário, estádio, nova versão do PDF): refaça o `tabela_2027.json`, copie as rodadas para o `dados.json` e faça o commit.
+
+**Escudos:** pasta `escudos/` (webp 96 px, copiados de `monte-seu-time` e `guia-conmebol`). Novorizontino e Vila Nova são SVGs genéricos; troque pelos oficiais quando houver (arquivo + entrada no mapa `SLUG` do `index.html`).

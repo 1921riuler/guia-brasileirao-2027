@@ -73,6 +73,38 @@ label.chk{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:va
 footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 footer a{color:var(--muted)}
 @media(max-width:600px){table{font-size:13px}td,th{padding:6px 4px}}
+/* visual v2 */
+body{background:radial-gradient(1200px 520px at 80% -120px,rgba(67,196,147,.13),transparent 70%),var(--bg)}
+header.band{background:linear-gradient(180deg,rgba(67,196,147,.07),transparent);border-bottom:1px solid var(--line)}
+header h1{font-weight:800;letter-spacing:-.01em}
+.kpis>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-width:170px;flex:1 1 190px}
+.kpis b{color:var(--accent)}
+.faixa{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.faixa button{background:var(--surface);border:1px solid var(--line);border-radius:14px;width:54px;height:54px;padding:7px;cursor:pointer;transition:transform .15s,border-color .15s}
+.faixa button:hover,.faixa button:focus-visible{transform:translateY(-3px);border-color:var(--accent);outline:0}
+.faixa button.novo{border-color:var(--hot)}
+.faixa img{width:100%;height:100%;object-fit:contain;display:block}
+nav.menu{position:sticky;top:0;z-index:20;background:rgba(11,18,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+nav.menu div{max-width:1240px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.menu a{flex:none;color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;padding:12px 12px;white-space:nowrap;border-bottom:2px solid transparent}
+nav.menu a:hover{color:var(--fg);border-bottom-color:var(--accent)}
+section[id]{scroll-margin-top:48px}
+h2{position:relative;padding-left:14px}
+h2::before{content:"";position:absolute;left:0;top:.14em;bottom:.14em;width:5px;border-radius:3px;background:var(--accent)}
+.painel{box-shadow:0 8px 30px rgba(0,0,0,.25)}
+tbody tr:hover td{background:rgba(255,255,255,.035)}
+.heat tbody tr:hover td:first-child{background:transparent}
+.t{display:inline-flex;align-items:center;gap:8px;vertical-align:middle}
+.e{width:22px;height:22px;object-fit:contain;flex:none}
+.e.g{width:64px;height:64px}
+.e.p{width:16px;height:16px}
+.fichatopo{display:flex;align-items:center;gap:16px;margin:4px 0 12px}
+.fichatopo b{font:800 34px/1 var(--display)}
+.fichatopo small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.sim-jogo .a{display:flex;justify-content:flex-end}
+.sim-jogo>span:nth-child(5){display:flex}
+.pbar{height:12px}
+@media(max-width:600px){.e{width:18px;height:18px}.kpis>div{min-width:140px}.faixa button{width:46px;height:46px}.fichatopo b{font-size:26px}.e.g{width:48px;height:48px}}
 </style>
 </head>
 <body>
@@ -82,10 +114,12 @@ footer a{color:var(--muted)}
   <h1 id="manchete">Guia do Brasileirão 2027</h1>
   <p>A tabela básica da CBF saiu em 19/12/2026. Aqui estão as 38 rodadas, os 20 clubes, a projeção da temporada com aprendizado de máquina, um simulador de cenários e o que a nossa base de dados já mostra sobre o campeonato.</p>
   <div class="kpis" id="kpis"></div>
+  <div class="faixa" id="faixa" aria-label="Os 20 clubes: clique para ver a agenda e a previsão"></div>
  </div>
 </header>
+<nav class="menu"><div><a href="#calendario">Calendário</a><a href="#times">Clubes</a><a href="#projecao">Projeção</a><a href="#jogos">Tabela de jogos</a><a href="#simulador">Simulador</a><a href="#regulamento">Regulamento</a><a href="#base">Base de dados</a><a href="#modelo">Modelo</a></div></nav>
 
-<section class="band">
+<section class="band" id="calendario">
  <div class="wrap">
   <h2>Calendário</h2>
   <p class="intro">A Série A abre numa quarta-feira, três dias depois da Supercopa Rei, e para por 41 dias no meio do ano.</p>
@@ -108,7 +142,7 @@ footer a{color:var(--muted)}
  </div>
 </section>
 
-<section class="band">
+<section class="band" id="times">
  <div class="wrap">
   <h2>Os 20 clubes</h2>
   <p class="intro">Quatro clubes saíram (do 17º ao 20º de 2026) e quatro entraram. Em laranja, os que subiram.</p>
@@ -119,7 +153,7 @@ footer a{color:var(--muted)}
  </div>
 </section>
 
-<section class="band">
+<section class="band" id="projecao">
  <div class="wrap">
   <h2>Projeção da temporada</h2>
   <p class="intro" id="proj-intro"></p>
@@ -133,7 +167,7 @@ footer a{color:var(--muted)}
  </div>
 </section>
 
-<section class="band">
+<section class="band" id="jogos">
  <div class="wrap">
   <h2>Tabela de jogos</h2>
   <p class="intro">A tabela básica traz os 380 jogos e o mando de cada um. Ela dá só a janela de datas de cada rodada: dia, horário, estádio e transmissão ainda serão definidos pela CBF.</p>
@@ -141,6 +175,7 @@ footer a{color:var(--muted)}
    <div class="painel">
     <h3>Agenda e previsão de um clube</h3>
     <div class="ctl"><label for="clube">Clube</label><select id="clube"></select></div>
+    <div class="fichatopo" id="ficha-topo"></div>
     <div class="ficha" id="ficha"></div>
     <div class="scroll"><table><thead><tr><th>Rod.</th><th>Janela de datas</th><th>Mando</th><th>Adversário</th><th>Vitória · empate · derrota</th><th>Placar provável</th><th>Copa na semana</th></tr></thead><tbody id="agenda"></tbody></table></div>
     <h3 style="margin-top:22px;font-size:20px">Elenco atual</h3>
@@ -161,7 +196,7 @@ footer a{color:var(--muted)}
  </div>
 </section>
 
-<section class="band">
+<section class="band" id="simulador">
  <div class="wrap">
   <h2>Simulador: e se...?</h2>
   <p class="intro">Defina o resultado de qualquer jogo da temporada e veja como mudam as chances de todos os clubes. Os jogos que você não preencher são sorteados pelo modelo, 5 mil vezes. Sem nenhum resultado fixo, o simulador reproduz a projeção acima.</p>
@@ -183,7 +218,7 @@ footer a{color:var(--muted)}
  </div>
 </section>
 
-<section class="band">
+<section class="band" id="regulamento">
  <div class="wrap texto">
   <h2>Regulamento</h2>
   <p>O Regulamento Específico da Competição (REC) e o Plano Geral de Ação foram divulgados pela CBF em 14/12/2026. O REC confirma, no Anexo A, os 16 clubes que ficaram na Série A e os quatro que subiram: Novorizontino, Juventude, Vila Nova e Fortaleza.</p>
@@ -218,7 +253,7 @@ footer a{color:var(--muted)}
  </div>
 </section>
 
-<section class="band">
+<section class="band" id="base">
  <div class="wrap texto">
   <h2>O que a nossa base já mostra</h2>
   <p>Resultados das análises publicadas por aqui, com dados do Brasileirão de 2020 a 2026, salvo indicação.</p>
@@ -249,7 +284,7 @@ footer a{color:var(--muted)}
  </div>
 </section>
 
-<section class="band">
+<section class="band" id="modelo">
  <div class="wrap texto">
   <h2>Como a projeção foi feita</h2>
   <p>A projeção usa um modelo de gols esperados para cada um dos 380 jogos e simula a temporada 20 mil vezes. Em cada simulação os clubes também mudam de força um pouco, porque a força de um time não é conhecida com certeza e muda ao longo do ano.</p>
@@ -303,6 +338,7 @@ footer a{color:var(--muted)}
 <footer class="band">
  <div class="wrap">
   <p>Fontes: CBF (tabela, calendário, regulamento e REC), Trivela, Gazeta Esportiva, BPMoney; classificação e análises da nossa base (API-Football, Transfermarkt, Sofascore).</p>
+  <p class="nota">Os escudos são reproduzidos só para identificar os clubes; os direitos são de cada clube. Novorizontino e Vila Nova ainda não têm o escudo oficial na nossa base: os emblemas desses dois são ilustrações genéricas com as cores do clube. Este não é um produto oficial da CBF.</p>
   <p><a href="https://1921riuler.github.io/">Outros projetos</a> · @1921riuler</p>
  </div>
 </footer>
@@ -314,6 +350,9 @@ const num = x => (Object.is(x, -0) ? 0 : x);
 const sinal = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(num(n));
 const sinal2 = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(num(n)).toFixed(2).replace('.', ',');
 const dataBR = s => s.split('-').reverse().join('/');
+const SLUG = {'Athletico-PR':'athletico-pr','Atlético-MG':'atletico-mg','Bahia':'bahia','Corinthians':'corinthians','Coritiba':'coritiba','Cruzeiro':'cruzeiro','Flamengo':'flamengo','Fluminense':'fluminense','Fortaleza':'fortaleza','Grêmio':'gremio','Mirassol':'mirassol','Palmeiras':'palmeiras','Red Bull Bragantino':'bragantino','Santos':'santos','São Paulo':'sao-paulo','Vasco':'vasco','Vitória':'vitoria','Juventude':'juventude','Novorizontino':'novorizontino','Vila Nova':'vila-nova'};
+const escSrc = n => SLUG[n] ? 'escudos/' + SLUG[n] + (SLUG[n] === 'novorizontino' || SLUG[n] === 'vila-nova' ? '.svg' : '.webp') : '';
+const T = (n, cls = '') => `<span class="t">${escSrc(n) ? `<img class="e ${cls}" src="${escSrc(n)}" alt="" loading="lazy" width="22" height="22">` : ''}${esc(n)}</span>`;
 const pc = (x, d = 0) => (x * 100).toFixed(d).replace('.', ',') + '%';
 const pcs = x => x < 0.005 ? '<1%' : x > 0.995 ? '>99%' : pc(x, x < 0.1 ? 1 : 0);
 const f1 = x => x.toFixed(1).replace('.', ',');
@@ -340,7 +379,7 @@ function cabecalho() {
 
 function clubes() {
   $('clubes').innerHTML = D.clubes.map(c =>
-    `<tr class="${c.subiu ? 'novo' : ''}"><td>${esc(c.nome)}</td><td>${esc(c.campanha)}</td><td>${c.pontos}</td><td>${sinal(c.saldo)}</td></tr>`).join('');
+    `<tr class="${c.subiu ? 'novo' : ''}"><td>${T(c.nome)}</td><td>${esc(c.campanha)}</td><td>${c.pontos}</td><td>${sinal(c.saldo)}</td></tr>`).join('');
   $('rebaixados').textContent = 'Rebaixados em 2026: ' + D.rebaixados.map(([n, p]) => `${n} (${p} pts)`).join(', ') + '.';
 }
 
@@ -351,12 +390,12 @@ function projecao() {
   const L = [...PJ.clubes].sort((a, b) => b.pts_esp - a.pts_esp);
   $('proj-intro').textContent = `Probabilidades de ${PJ.n_sim.toLocaleString('pt-BR')} temporadas simuladas com o modelo da seção "Como a projeção foi feita". Elas valem para o que se sabe em ${dataBR(PJ.gerado_em)}, antes da janela de janeiro.`;
   $('proj').querySelector('tbody').innerHTML = L.map(c =>
-    `<tr class="${c.nome === FOCO ? 'foco' : ''}"><td>${esc(c.nome)}${c.novo ? ' <span class="chip">subiu</span>' : ''}</td>
+    `<tr class="${c.nome === FOCO ? 'foco' : ''}"><td>${T(c.nome)}${c.novo ? ' <span class="chip">subiu</span>' : ''}</td>
      <td>${f1(c.pts_esp)} <small style="color:var(--muted)">(${c.pts_p10}-${c.pts_p90})</small></td><td>${f1(c.pos_media)}</td>
      <td>${barraPct(c.p_titulo)}</td><td>${barraPct(c.p_lib)}</td><td>${barraPct(c.p_sula, 's')}</td><td>${barraPct(c.p_z4, 'h')}</td></tr>`).join('');
   const cab = '<thead><tr><th></th>' + [...Array(20)].map((_, i) => `<th>${i + 1}º</th>`).join('') + '</tr></thead>';
   const maxv = Math.max(...L.flatMap(c => c.dist_pos));
-  $('heat').innerHTML = cab + '<tbody>' + L.map(c => '<tr><td>' + esc(c.nome) + '</td>' + c.dist_pos.map((p, i) => {
+  $('heat').innerHTML = cab + '<tbody>' + L.map(c => '<tr><td>' + T(c.nome) + '</td>' + c.dist_pos.map((p, i) => {
     const a = Math.min(1, p / maxv);
     return `<td style="background:rgba(67,196,147,${(a * 0.95).toFixed(2)})" title="${esc(c.nome)}: ${pc(p, 1)} de terminar em ${i + 1}º">${p >= 0.03 ? Math.round(p * 100) : ''}</td>`;
   }).join('') + '</tr>').join('') + '</tbody>';
@@ -367,6 +406,7 @@ function ficha(t) {
   const c = CL[t];
   const hist = Object.entries(c.historico).map(([a, [p, pts]]) => `${a}: ${p}º (${pts} pts)`).join(' · ') || 'sem Série A nesses anos';
   const media = PJ.clubes.reduce((s, x) => s + x.pts_esp, 0) / 20;
+  $('ficha-topo').innerHTML = `<img class="e g" src="${escSrc(t)}" alt="Escudo do ${esc(t)}" width="64" height="64"><div><b>${esc(t)}</b><small>${c.novo ? 'Subiu da Série B' : 'Na Série A em 2026'} · ${f1(c.pts_esp)} pontos esperados · ${f1(c.pos_media)}º em média</small></div>`;
   $('ficha').innerHTML = [
     [`${f1(c.pts_esp)}`, `pontos esperados (${c.pts_p10} a ${c.pts_p90})`], [`${f1(c.pos_media)}º`, 'posição média'],
     [pcs(c.p_titulo), 'título'], [pcs(c.p_lib), 'Libertadores (1º-5º)'], [pcs(c.p_sula), 'Sul-Americana (6º-11º)'], [pcs(c.p_z4), 'rebaixamento'],
@@ -391,7 +431,7 @@ function agenda() {
     const cm = em ? g.copa_m : g.copa_v, n = cm[0] + cm[1];
     const cop = n >= 0.05 ? `<span class="chip" title="Jogos de copa esperados na semana: ${f2(n)} (continental ${f2(cm[0])}; Copa do Brasil e Supercopa ${f2(cm[1])})">${n >= 0.95 ? '●' : '◐'} ${f1(n)}</span>` : '';
     const ad = em ? g.copa_v : g.copa_m, nv = ad[0] + ad[1];
-    return `<tr class="${r.rodada === 19 ? 'pausa' : ''}"><td>${r.rodada}</td><td class="l">${esc(r.janela)}</td><td>${em ? 'Casa' : 'Fora'}</td><td class="l">${esc(adv)}${nv >= 0.5 ? ' <span class="chip" title="O adversário tem jogo de copa na semana">copa</span>' : ''}</td>
+    return `<tr class="${r.rodada === 19 ? 'pausa' : ''}"><td>${r.rodada}</td><td class="l">${esc(r.janela)}</td><td>${em ? 'Casa' : 'Fora'}</td><td class="l">${T(adv)}${nv >= 0.5 ? ' <span class="chip" title="O adversário tem jogo de copa na semana">copa</span>' : ''}</td>
      <td class="l"><div class="pbar" title="vitória ${pc(p[0])} · empate ${pc(p[1])} · derrota ${pc(p[2])}"><i style="width:${p[0] * 100}%;background:var(--accent)"></i><i style="width:${p[1] * 100}%;background:#56645f"></i><i style="width:${p[2] * 100}%;background:var(--hot)"></i></div><small style="color:var(--muted)">${pc(p[0])} · ${pc(p[1])} · ${pc(p[2])}</small></td>
      <td>${pl[0]} x ${pl[1]}</td><td>${cop}</td></tr>`;
   }).join('');
@@ -406,7 +446,7 @@ function classicos() {
     D.rodadas.forEach(r => r.jogos.forEach(j => {
       if ((j.mandante === a && j.visitante === b) || (j.mandante === b && j.visitante === a)) {
         const g = JG[chave(r.rodada, j.mandante, j.visitante)];
-        jogos.push(`rod. ${r.rodada} (${r.janela.slice(0, 5)}): ${esc(j.mandante)} <small style="color:var(--muted)">${pc(g.p[0])}·${pc(g.p[1])}·${pc(g.p[2])}</small>`);
+        jogos.push(`rod. ${r.rodada} (${r.janela.slice(0, 5)}): ${T(j.mandante)} <small style="color:var(--muted)">${pc(g.p[0])}·${pc(g.p[1])}·${pc(g.p[2])}</small>`);
       }
     }));
     return `<tr><td>${esc(n)}</td><td class="l">${jogos[0]}</td><td class="l">${jogos[1]}</td></tr>`;
@@ -417,7 +457,7 @@ function classicos() {
 function rodadas() {
   $('rodadas').innerHTML = D.rodadas.map(r =>
     `<details><summary><b>Rodada ${r.rodada}</b> · ${esc(r.janela)}</summary><table><thead><tr><th>Mandante</th><th>Visitante</th><th>Probabilidades (V · E · D)</th><th>Placar provável</th></tr></thead><tbody>` +
-    r.jogos.map(j => { const g = JG[chave(r.rodada, j.mandante, j.visitante)]; return `<tr class="${[j.mandante, j.visitante].includes(FOCO) ? 'foco' : ''}"><td>${esc(j.mandante)}</td><td class="l">${esc(j.visitante)}</td><td class="l">${pc(g.p[0])} · ${pc(g.p[1])} · ${pc(g.p[2])}</td><td>${g.placar[0]} x ${g.placar[1]}</td></tr>`; }).join('') +
+    r.jogos.map(j => { const g = JG[chave(r.rodada, j.mandante, j.visitante)]; return `<tr class="${[j.mandante, j.visitante].includes(FOCO) ? 'foco' : ''}"><td>${T(j.mandante)}</td><td class="l">${T(j.visitante)}</td><td class="l">${pc(g.p[0])} · ${pc(g.p[1])} · ${pc(g.p[2])}</td><td>${g.placar[0]} x ${g.placar[1]}</td></tr>`; }).join('') +
     '</tbody></table></details>').join('');
 }
 
@@ -433,7 +473,7 @@ function desenhaJogos() {
     const janela = PJ.jogos[ids[0]].janela;
     return `<details data-rod="${rod}"><summary><b>Rodada ${rod}</b> · ${esc(janela)} <span class="nota" id="sim-n${rod}"></span></summary>` + ids.map(i => {
       const g = PJ.jogos[i];
-      return `<div class="sim-jogo" id="sj${i}"><span class="a">${esc(g.mand)}</span><input type="number" min="0" max="9" id="sa${i}" data-i="${i}"><span>x</span><input type="number" min="0" max="9" id="sb${i}" data-i="${i}"><span>${esc(g.vis)}</span>
+      return `<div class="sim-jogo" id="sj${i}"><span class="a">${T(g.mand,"p")}</span><input type="number" min="0" max="9" id="sa${i}" data-i="${i}"><span>x</span><input type="number" min="0" max="9" id="sb${i}" data-i="${i}"><span>${T(g.vis,"p")}</span>
         <span><button data-i="${i}" data-r="V">V</button> <button data-i="${i}" data-r="E">E</button> <button data-i="${i}" data-r="D">D</button> <button data-i="${i}" data-r="X">✕</button></span></div>`;
     }).join('') + '</details>';
   }).join('');
@@ -535,6 +575,8 @@ fetch('dados.json', {cache: 'no-cache'}).then(r => r.json()).then(async d => {
   const sel = $('clube');
   sel.innerHTML = d.clubes.map(c => c.nome).sort((a, b) => a.localeCompare(b, 'pt')).map(n => `<option${n === FOCO ? ' selected' : ''}>${esc(n)}</option>`).join('');
   sel.addEventListener('change', () => { FOCO = sel.value; agenda(); rodadas(); projecao(); });
+  $('faixa').innerHTML = [...d.clubes].sort((a, b) => a.nome.localeCompare(b.nome, 'pt')).map(c => `<button type="button" class="${c.subiu ? 'novo' : ''}" data-n="${esc(c.nome)}" title="${esc(c.nome)}: ver agenda e previsão"><img src="${escSrc(c.nome)}" alt="${esc(c.nome)}"></button>`).join('');
+  $('faixa').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; sel.value = b.dataset.n; sel.dispatchEvent(new Event('change')); $('jogos').scrollIntoView({behavior: 'smooth'}); });
   cabecalho(); clubes(); projecao(); agenda(); classicos(); rodadas(); simUI(); modeloUI();
 }).catch(e => { $('manchete').textContent = 'Não foi possível carregar os dados'; console.error(e); });
 </script>
