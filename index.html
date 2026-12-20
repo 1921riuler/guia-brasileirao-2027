@@ -124,13 +124,35 @@ footer a{color:var(--muted)}
 <section class="band">
  <div class="wrap texto">
   <h2>Regulamento</h2>
-  <p>A CBF divulgou o regulamento e o plano de ação da Série A 2027 por volta de 17/12/2026. O que já saiu na imprensa:</p>
+  <p>O Regulamento Específico da Competição (REC) e o Plano Geral de Ação foram divulgados pela CBF em 14/12/2026. O REC confirma, no Anexo A, os 16 clubes que ficaram na Série A e os quatro que subiram: Novorizontino, Juventude, Vila Nova e Fortaleza.</p>
+  <h3 style="margin-top:20px">Vagas e rebaixamento</h3>
   <ul>
-   <li><b>Inscrição:</b> Lista A com 30 vagas para atletas acima de 23 anos; Lista B com 20 vagas.</li>
-   <li><b>Transferências:</b> acaba o limite de jogos para quem muda entre clubes da Série A.</li>
-   <li><b>Desempate e contagem de cartões:</b> também mudaram. <span class="tag">PENDENTE</span> ler o regulamento e descrever as regras.</li>
-   <li><b>Vagas continentais:</b> em 2026 eram cinco diretas na Libertadores e duas pela Copa do Brasil. <span class="tag">PENDENTE</span> conferir 2027.</li>
+   <li><b>Libertadores 2028:</b> os quatro primeiros da Série A entram na fase de grupos e o 5º na fase preliminar. A Copa do Brasil dá mais duas vagas: o campeão na fase de grupos e o vice na preliminar.</li>
+   <li><b>Sul-Americana 2028:</b> os seis mais bem colocados da Série A, sem contar os classificados à Libertadores.</li>
+   <li><b>Rebaixamento:</b> os quatro últimos caem para a Série B de 2028.</li>
+   <li><b>Supercopa 2028:</b> campeão da Série A contra o campeão da Copa do Brasil. Se for o mesmo clube, o adversário é o vice da Série A.</li>
+   <li><b>Última rodada:</b> todos os jogos são simultâneos, exceto os que não envolvem título, rebaixamento nem vaga na Libertadores ou na Sul-Americana.</li>
   </ul>
+  <h3 style="margin-top:20px">Desempate</h3>
+  <p>Em caso de empate em pontos ao fim das 38 rodadas, vale esta ordem: maior número de vitórias, maior saldo de gols, mais gols pró, confronto direto, menos cartões vermelhos, menos cartões amarelos e sorteio.</p>
+  <ul>
+   <li>O confronto direto soma pontos dos dois jogos e, persistindo o empate, o saldo de gols deles.</li>
+   <li>Se o empate nos três primeiros critérios for entre mais de dois clubes, o confronto direto não conta e o desempate passa para os cartões.</li>
+   <li>Só contam os cartões de atletas e membros da comissão técnica listados na súmula.</li>
+  </ul>
+  <h3 style="margin-top:20px">Inscrição e transferências</h3>
+  <ul>
+   <li>Até 50 atletas inscritos, até o dia anterior ao início da 30ª rodada: Lista A com no máximo 30 atletas acima de 23 anos e Lista B com no máximo 20 abaixo de 23.</li>
+   <li>Pode-se substituir até 8 atletas entre os já inscritos, até o dia anterior à 32ª rodada.</li>
+   <li>Quem atuou por um clube pode ser inscrito por outro da Série A depois do início do campeonato, mas só por mais um clube: no máximo dois clubes por atleta.</li>
+  </ul>
+  <h3 style="margin-top:20px">Estádios e ingressos</h3>
+  <ul>
+   <li>Capacidade mínima de 12 mil lugares sentados e iluminação adequada para jogo noturno e transmissão.</li>
+   <li>Ingresso a partir de R$ 40, com meia-entrada a R$ 20.</li>
+   <li>VAR e impedimento semiautomático (SAOT) podem ser usados; o estádio precisa ter a estrutura.</li>
+  </ul>
+  <p class="nota">Fonte: <a href="https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/a/cbf-divulga-regulamento-e-plano-geral-de-acao-do-brasileirao-serie-a-2027">CBF, REC da Série A 2027</a>. O Plano Geral de Ação não foi lido.</p>
  </div>
 </section>
 
@@ -170,9 +192,9 @@ footer a{color:var(--muted)}
   <h2>Limites</h2>
   <ul>
    <li>A tabela é a básica: só janela de datas por rodada. Dia, horário, estádio e transmissão virão depois, aos poucos.</li>
-   <li>Os quatro clubes que subiram foram calculados por nós a partir das 38 rodadas regulares da Série B 2026 (a base guarda também uma fase "Final" entre Vila Nova, Fortaleza, Atlético-GO e Criciúma, que não entrou na conta). Confira na tabela oficial da CBF.</li>
+   
    <li>Ainda não há ficha por clube nem estádios dos quatro que subiram.</li>
-   <li>Regras de desempate e vagas continentais de 2027 não foram lidas no regulamento.</li>
+   <li>O Plano Geral de Ação da CBF (operação dos jogos) não foi lido.</li>
   </ul>
   <h2 style="margin-top:34px">Método</h2>
   <p>A tabela vem do PDF "Tabela Básica - Brasileiro Série A 2027" da CBF, lido pelo script <code>gerar_tabela.py</code>. Cada rodada tem 10 jogos pela ordem das referências, e o script confere que cada rodada fecha com 20 clubes sem repetição. O returno repete o turno com o mando invertido (rodada r e r + 19), e nenhum clube passa de dois jogos seguidos em casa ou fora.</p>
@@ -181,7 +203,7 @@ footer a{color:var(--muted)}
 
 <footer class="band">
  <div class="wrap">
-  <p>Fontes: CBF (tabela, calendário e regulamento), Trivela, Gazeta Esportiva, BPMoney; classificação e análises da nossa base (API-Football, Transfermarkt, Sofascore).</p>
+  <p>Fontes: CBF (tabela, calendário, regulamento e REC), Trivela, Gazeta Esportiva, BPMoney; classificação e análises da nossa base (API-Football, Transfermarkt, Sofascore).</p>
   <p><a href="https://1921riuler.github.io/">Outros projetos</a> · @1921riuler</p>
  </div>
 </footer>
