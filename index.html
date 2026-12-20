@@ -392,7 +392,7 @@ tr.clicavel,.ag.clicavel{cursor:pointer}tr.clicavel:hover td{background:rgba(67,
   <ul>
    <li><b>Força pelos resultados:</b> ataque e defesa de cada clube (modelo de Poisson do Chances do Brasileirão), um rating Elo e a forma nos últimos cinco jogos.</li>
    <li><b>Mando de campo:</b> cada jogo é previsto separadamente para quem joga em casa e para quem joga fora.</li>
-   <li><b>Time atual:</b> o valor de mercado dos 20 jogadores mais valiosos de cada elenco (Transfermarkt), com as transferências de 2026 já descontadas. A base pública do Transfermarkt está parada desde julho de 2026 (a última avaliação é de 12/06/2026), então os valores ainda não incluem a janela de janeiro. A Série B não é coberta: para Fortaleza e Juventude usei o último valor do elenco quando estavam na Série A (31/12/2025); para Novorizontino e Vila Nova, quase sem jogadores avaliados, usei o valor típico de um promovido (€ 8 milhões). Isso aumenta a incerteza sobre os quatro.</li>
+   <li><b>Time atual:</b> o valor de mercado dos 20 jogadores mais valiosos de cada elenco, lido das páginas de elenco do Transfermarkt em 20/12/2026 (os totais conferem com a tabela de valores da Série A e da Série B do site). Vale para o elenco de hoje: a janela de janeiro ainda não aconteceu. O treino do modelo usa o mesmo critério nos anos anteriores, com a base pública do Transfermarkt.</li>
    <li><b>Semana de copa:</b> jogos de Libertadores, Sul-Americana, Supercopa e Copa do Brasil dentro de 3 dias da rodada. Detalhes e premissas abaixo.</li>
    <li><b>Aprendizado de máquina:</b> um LightGBM treinado em 4.179 jogos da Série A (2016-2026) prevê os gols de cada lado a partir dessas variáveis.</li>
   </ul>
@@ -425,7 +425,7 @@ tr.clicavel,.ag.clicavel{cursor:pointer}tr.clicavel:hover td{background:rgba(67,
    
    <li>Probabilidade não é garantia. O acerto do desfecho de um jogo fica perto de 49%, e o mercado de apostas ainda erra menos que o nosso modelo.</li>
    <li>A projeção usa os elencos de hoje. A janela de janeiro muda tudo; o modelo precisa ser refeito depois dela.</li>
-   <li>O valor de mercado dos quatro que subiram é estimado, porque a Série B não tem valores confiáveis: Fortaleza e Juventude usam o último valor de quando estavam na Série A (dez/2025); Novorizontino e Vila Nova usam € 8 mi, a mediana dos promovidos anteriores. Os valores de todos os clubes vêm de uma base do Transfermarkt parada em junho de 2026. Os estádios deles também ainda não entraram.</li>
+   <li>O valor de mercado dos 20 clubes é o do elenco atual, e eles vão mudar com a janela de janeiro. Os quatro que subiram têm elencos de Série B, avaliados pelo Transfermarkt com menos cobertura que os da Série A. Os estádios deles também ainda não entraram.</li>
    <li>O efeito da semana de copa é pequeno e incerto. Ele entra como ajuste explícito, não como variável do modelo, porque não melhorou a previsão fora da amostra. As quartas, semis e final da Copa do Brasil e as fases finais continentais ficaram de fora, e as chances de avanço nas copas são premissas nossas.</li>
    <li>Os insights vêm da mesma simulação e das nossas outras análises, com os limites de cada uma: o efeito de um reforço é uma associação do histórico, o risco de troca de técnico não conhece trocas entre dezembro e janeiro, e o perfil de estilo do clube usa dados de 2024 a 2026 que mudam pouco de um ano para o outro. Os promovidos não têm perfil de estilo nem técnico registrado.</li>
    <li>A tela "Acompanhe a temporada" só passa a ter números depois da 1ª rodada, em 27/01/2027.</li>
