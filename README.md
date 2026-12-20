@@ -11,4 +11,4 @@ Página: https://1921riuler.github.io/guia-brasileirao-2027/
 
 Para atualizar (dia, horário, estádio, nova versão do PDF): refaça o `tabela_2027.json`, copie as rodadas para o `dados.json` e faça o commit.
 
-**Escudos:** pasta `escudos/` (webp 96 px, copiados de `monte-seu-time` e `guia-conmebol`). Novorizontino e Vila Nova são SVGs genéricos; troque pelos oficiais quando houver (arquivo + entrada no mapa `SLUG` do `index.html`).
+**Escudos:** pasta `escudos/` (webp 96 px). 18 vieram de `monte-seu-time` e `guia-conmebol`; Novorizontino e Vila Nova, da Wikimedia Commons (páginas do clube na Wikipédia). Escudo novo: arquivo `.webp` em `escudos/` e entrada no mapa `SLUG` do `index.html`.

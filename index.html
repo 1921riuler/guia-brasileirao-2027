@@ -338,7 +338,7 @@ tbody tr:hover td{background:rgba(255,255,255,.035)}
 <footer class="band">
  <div class="wrap">
   <p>Fontes: CBF (tabela, calendário, regulamento e REC), Trivela, Gazeta Esportiva, BPMoney; classificação e análises da nossa base (API-Football, Transfermarkt, Sofascore).</p>
-  <p class="nota">Os escudos são reproduzidos só para identificar os clubes; os direitos são de cada clube. Novorizontino e Vila Nova ainda não têm o escudo oficial na nossa base: os emblemas desses dois são ilustrações genéricas com as cores do clube. Este não é um produto oficial da CBF.</p>
+  <p class="nota">Os escudos são reproduzidos só para identificar os clubes; os direitos são de cada clube (Novorizontino e Vila Nova vieram da Wikimedia Commons). Este não é um produto oficial da CBF.</p>
   <p><a href="https://1921riuler.github.io/">Outros projetos</a> · @1921riuler</p>
  </div>
 </footer>
@@ -351,7 +351,7 @@ const sinal = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(num(n));
 const sinal2 = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(num(n)).toFixed(2).replace('.', ',');
 const dataBR = s => s.split('-').reverse().join('/');
 const SLUG = {'Athletico-PR':'athletico-pr','Atlético-MG':'atletico-mg','Bahia':'bahia','Corinthians':'corinthians','Coritiba':'coritiba','Cruzeiro':'cruzeiro','Flamengo':'flamengo','Fluminense':'fluminense','Fortaleza':'fortaleza','Grêmio':'gremio','Mirassol':'mirassol','Palmeiras':'palmeiras','Red Bull Bragantino':'bragantino','Santos':'santos','São Paulo':'sao-paulo','Vasco':'vasco','Vitória':'vitoria','Juventude':'juventude','Novorizontino':'novorizontino','Vila Nova':'vila-nova'};
-const escSrc = n => SLUG[n] ? 'escudos/' + SLUG[n] + (SLUG[n] === 'novorizontino' || SLUG[n] === 'vila-nova' ? '.svg' : '.webp') : '';
+const escSrc = n => SLUG[n] ? 'escudos/' + SLUG[n] + '.webp' : '';
 const T = (n, cls = '') => `<span class="t">${escSrc(n) ? `<img class="e ${cls}" src="${escSrc(n)}" alt="" loading="lazy" width="22" height="22">` : ''}${esc(n)}</span>`;
 const pc = (x, d = 0) => (x * 100).toFixed(d).replace('.', ',') + '%';
 const pcs = x => x < 0.005 ? '<1%' : x > 0.995 ? '>99%' : pc(x, x < 0.1 ? 1 : 0);
