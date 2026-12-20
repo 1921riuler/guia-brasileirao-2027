@@ -162,6 +162,29 @@ tbody tr:hover td{background:rgba(255,255,255,.035)}
 .passo{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:4px}.passo i{font:700 13px var(--body);font-style:normal;color:#06130e;background:var(--accent);width:24px;height:24px;border-radius:50%;display:grid;place-items:center}.passo span{color:var(--muted);font-size:14px}
 .duas2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:14px}.sur{padding-left:18px;font-size:14px}
 th small{font-weight:400;color:var(--muted)}
+
+.meutime{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px;padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:rgba(20,29,26,.8)}
+.meutime:empty{display:none}.meutime .e.g{width:64px;height:64px}
+.mt-txt{flex:1;min-width:240px;display:flex;flex-direction:column;gap:2px}.mt-txt small{color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:11px}.mt-txt b{font:700 26px 'Barlow Condensed',sans-serif}.mt-txt span{font-size:14px;color:var(--muted)}
+.mt-bt{display:flex;gap:8px;flex-wrap:wrap}
+tr.clicavel,.ag.clicavel{cursor:pointer}tr.clicavel:hover td{background:rgba(67,196,147,.08)}.jl{color:var(--accent);text-decoration:underline dotted}
+.dlg{width:min(680px,94vw);max-height:90vh;overflow:auto;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:14px;padding:20px 22px;position:fixed}
+.dlg::backdrop{background:rgba(0,0,0,.65)}
+.dlg h4{margin:20px 0 6px;font:700 18px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--accent)}
+.fechar{position:absolute;right:12px;top:8px;background:none;border:0;color:var(--muted);font-size:28px;cursor:pointer;line-height:1}
+.fj-head{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center;margin:6px 0 14px}
+.fj-time{display:flex;flex-direction:column;align-items:center;gap:2px}.fj-time b{font:700 22px 'Barlow Condensed',sans-serif}.fj-time small,.fj-meio small{color:var(--muted);font-size:12px}
+.fj-placar{font:700 44px 'Barlow Condensed',sans-serif;line-height:1}
+.fj-p{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin:5px 0 10px}.fj-p b{color:var(--fg);font-size:16px}
+.fj-chips{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.chip.nenhum{background:rgba(155,173,166,.12);color:var(--muted)}.chip.poss{background:rgba(110,168,255,.15);color:var(--away)}
+.cmp{width:100%;border-collapse:collapse;font-size:14px}.cmp td,.cmp th{padding:5px 8px;text-align:center;border-bottom:1px solid var(--line)}.cmp th{color:var(--muted);font-weight:500;font-size:12px}.cmp td.melhor{color:var(--accent);font-weight:700}
+.h2h-n{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin:5px 0}.h2h-n b{color:var(--fg);font-size:16px}
+.peso{margin:0;padding-left:18px;font-size:14px;line-height:1.5}.fj-bt{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.mes{font:700 15px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin:16px 0 4px;border-bottom:1px solid var(--line)}
+.ag{display:grid;grid-template-columns:78px 128px 1fr;gap:10px;align-items:start;padding:7px 4px;border-bottom:1px solid rgba(38,51,46,.6);font-size:14px}
+.ag.clicavel:hover{background:rgba(67,196,147,.08)}.ag.possivel{opacity:.72}.ag-d{color:var(--muted);font-variant-numeric:tabular-nums}.ag-t small{display:block;color:var(--muted);font-size:12px}
+.bdg{font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;text-align:center}.bdg.sa{background:rgba(67,196,147,.18);color:var(--accent)}.bdg.cb{background:rgba(242,193,78,.18);color:var(--warn)}.bdg.lib{background:rgba(255,143,107,.18);color:var(--hot)}.bdg.sul{background:rgba(110,168,255,.18);color:var(--away)}
+@media(max-width:560px){.ag{grid-template-columns:62px 1fr}.ag .bdg{grid-column:2;justify-self:start}.ag-t{grid-column:2}.fj-head{grid-template-columns:1fr 1fr}.fj-meio{grid-column:1/3;order:3}}
 </style>
 </head>
 <body>
@@ -172,9 +195,10 @@ th small{font-weight:400;color:var(--muted)}
   <p>A tabela básica da CBF saiu em 19/12/2026. Aqui estão as 38 rodadas, os 20 clubes, a projeção da temporada com aprendizado de máquina, dez painéis de insights, um simulador de cenários, o acompanhamento da temporada e o que a nossa base de dados já mostra sobre o campeonato.</p>
   <div class="kpis" id="kpis"></div>
   <div class="faixa" id="faixa" aria-label="Os 20 clubes: clique para ver a agenda e a previsão"></div>
+  <div class="meutime" id="meutime" aria-live="polite"></div>
  </div>
 </header>
-<nav class="menu"><div><a href="#calendario">Calendário</a><a href="#times">Clubes</a><a href="#projecao">Projeção</a><a href="#insights">Insights</a><a href="#jogos">Tabela de jogos</a><a href="#simulador">Simulador</a><a href="#acompanhe">Acompanhe</a><a href="#regulamento">Regulamento</a><a href="#base">Base de dados</a><a href="#modelo">Modelo</a></div></nav>
+<nav class="menu"><div><a href="#calendario">Calendário</a><a href="#times">Clubes</a><a href="#projecao">Projeção</a><a href="#insights">Insights</a><a href="#jogos">Tabela de jogos</a><a href="#agenda-full">Agenda com copas</a><a href="#simulador">Simulador</a><a href="#acompanhe">Acompanhe</a><a href="#regulamento">Regulamento</a><a href="#base">Base de dados</a><a href="#modelo">Modelo</a></div></nav>
 
 <section class="band" id="calendario">
  <div class="wrap">
@@ -257,6 +281,7 @@ th small{font-weight:400;color:var(--muted)}
     <p class="nota" id="classicos-nota"></p>
    </div>
   </div>
+  <div class="painel" id="agenda-full" style="margin-top:22px"></div>
   <h3 style="margin-top:34px">As 38 rodadas</h3>
   <div id="rodadas" style="margin-top:10px"></div>
   <div class="aviso nota">O PDF da CBF rotula o jogo de referência 330 como rodada 34. Pela ordem das referências ele é o 10º jogo da rodada 33 (Vila Nova x Novorizontino), e foi assim que a página o trata: só assim cada rodada fecha com 20 clubes sem repetição.</div>
@@ -422,6 +447,7 @@ th small{font-weight:400;color:var(--muted)}
 </footer>
 
 <script src="insights.js"></script>
+<script src="extras.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
@@ -510,7 +536,7 @@ function agenda() {
     const cm = em ? g.copa_m : g.copa_v, n = cm[0] + cm[1];
     const cop = n >= 0.05 ? `<span class="chip" title="Jogos de copa esperados na semana: ${f2(n)} (continental ${f2(cm[0])}; Copa do Brasil e Supercopa ${f2(cm[1])})">${n >= 0.95 ? '●' : '◐'} ${f1(n)}</span>` : '';
     const ad = em ? g.copa_v : g.copa_m, nv = ad[0] + ad[1];
-    return `<tr class="${r.rodada === 19 ? 'pausa' : ''}"><td>${r.rodada}</td><td class="l">${esc(r.janela)}</td><td>${em ? 'Casa' : 'Fora'}</td><td class="l">${T(adv)}${nv >= 0.5 ? ' <span class="chip" title="O adversário tem jogo de copa na semana">copa</span>' : ''}</td>
+    return `<tr class="clicavel ${r.rodada === 19 ? 'pausa' : ''}" data-jk="${g.k}" title="Abrir a ficha do jogo"><td>${r.rodada}</td><td class="l">${esc(r.janela)}</td><td>${em ? 'Casa' : 'Fora'}</td><td class="l">${T(adv)}${nv >= 0.5 ? ' <span class="chip" title="O adversário tem jogo de copa na semana">copa</span>' : ''}</td>
      <td class="l"><div class="pbar" title="vitória ${pc(p[0])} · empate ${pc(p[1])} · derrota ${pc(p[2])}"><i style="width:${p[0] * 100}%;background:var(--accent)"></i><i style="width:${p[1] * 100}%;background:#56645f"></i><i style="width:${p[2] * 100}%;background:var(--hot)"></i></div><small style="color:var(--muted)">${pc(p[0])} · ${pc(p[1])} · ${pc(p[2])}</small></td>
      <td>${pl[0]} x ${pl[1]}</td><td>${cop}</td></tr>`;
   }).join('');
@@ -525,7 +551,7 @@ function classicos() {
     D.rodadas.forEach(r => r.jogos.forEach(j => {
       if ((j.mandante === a && j.visitante === b) || (j.mandante === b && j.visitante === a)) {
         const g = JG[chave(r.rodada, j.mandante, j.visitante)];
-        jogos.push(`rod. ${r.rodada} (${r.janela.slice(0, 5)}): ${T(j.mandante)} <small style="color:var(--muted)">${pc(g.p[0])}·${pc(g.p[1])}·${pc(g.p[2])}</small>`);
+        jogos.push(`<a href="#" class="jl" data-jk="${g.k}" onclick="return false" title="Abrir a ficha do jogo">rod. ${r.rodada}</a> (${r.janela.slice(0, 5)}): ${T(j.mandante)} <small style="color:var(--muted)">${pc(g.p[0])}·${pc(g.p[1])}·${pc(g.p[2])}</small>`);
       }
     }));
     return `<tr><td>${esc(n)}</td><td class="l">${jogos[0]}</td><td class="l">${jogos[1]}</td></tr>`;
@@ -536,7 +562,7 @@ function classicos() {
 function rodadas() {
   $('rodadas').innerHTML = D.rodadas.map(r =>
     `<details><summary><b>Rodada ${r.rodada}</b> · ${esc(r.janela)}</summary><table><thead><tr><th>Mandante</th><th>Visitante</th><th>Probabilidades (V · E · D)</th><th>Placar provável</th></tr></thead><tbody>` +
-    r.jogos.map(j => { const g = JG[chave(r.rodada, j.mandante, j.visitante)]; return `<tr class="${[j.mandante, j.visitante].includes(FOCO) ? 'foco' : ''}"><td>${T(j.mandante)}</td><td class="l">${T(j.visitante)}</td><td class="l">${pc(g.p[0])} · ${pc(g.p[1])} · ${pc(g.p[2])}</td><td>${g.placar[0]} x ${g.placar[1]}</td></tr>`; }).join('') +
+    r.jogos.map(j => { const g = JG[chave(r.rodada, j.mandante, j.visitante)]; return `<tr class="clicavel ${[j.mandante, j.visitante].includes(FOCO) ? 'foco' : ''}" data-jk="${g.k}" title="Abrir a ficha do jogo"><td>${T(j.mandante)}</td><td class="l">${T(j.visitante)}</td><td class="l">${pc(g.p[0])} · ${pc(g.p[1])} · ${pc(g.p[2])}</td><td>${g.placar[0]} x ${g.placar[1]}</td></tr>`; }).join('') +
     '</tbody></table></details>').join('');
 }
 
@@ -649,17 +675,20 @@ function modeloUI() {
 fetch('dados.json', {cache: 'no-cache'}).then(r => r.json()).then(async d => {
   D = d;
   PJ = await fetch('projecao.json', {cache: 'no-cache'}).then(r => r.json());
-  PJ.clubes.forEach(c => CL[c.nome] = c); PJ.jogos.forEach(g => JG[chave(g.rod, g.mand, g.vis)] = g);
+  PJ.clubes.forEach(c => CL[c.nome] = c); PJ.jogos.forEach((g, k) => { g.k = k; JG[chave(g.rod, g.mand, g.vis)] = g; });
+  try { const f = localStorage.getItem('gb27_foco'); if (f && CL[f]) FOCO = f; } catch (e) {}
   $('atualizado').textContent = 'Atualizado em ' + dataBR(PJ.gerado_em);
   const sel = $('clube');
   sel.innerHTML = d.clubes.map(c => c.nome).sort((a, b) => a.localeCompare(b, 'pt')).map(n => `<option${n === FOCO ? ' selected' : ''}>${esc(n)}</option>`).join('');
-  sel.addEventListener('change', () => { FOCO = sel.value; agenda(); rodadas(); projecao(); if (typeof insFoco === 'function') insFoco(); });
+  sel.addEventListener('change', () => { FOCO = sel.value; try { localStorage.setItem('gb27_foco', FOCO); } catch (e) {} agenda(); rodadas(); projecao(); if (typeof insFoco === 'function') insFoco(); if (typeof meuTime === 'function') { meuTime(); agendaCompleta(); } });
   $('faixa').innerHTML = [...d.clubes].sort((a, b) => a.nome.localeCompare(b.nome, 'pt')).map(c => `<button type="button" class="${c.subiu ? 'novo' : ''}" data-n="${esc(c.nome)}" title="${esc(c.nome)}: ver agenda e previsão"><img src="${escSrc(c.nome)}" alt="${esc(c.nome)}"></button>`).join('');
   $('faixa').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; sel.value = b.dataset.n; sel.dispatchEvent(new Event('change')); $('jogos').scrollIntoView({behavior: 'smooth'}); });
   cabecalho(); clubes(); projecao(); agenda(); classicos(); rodadas(); simUI(); modeloUI();
   if (typeof iniciaInsights === 'function') iniciaInsights();
+  if (typeof iniciaExtras === 'function') iniciaExtras();
 }).catch(e => { $('manchete').textContent = 'Não foi possível carregar os dados'; console.error(e); });
 </script>
 <script data-goatcounter="https://1921riuler.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<dialog id="dlg-jogo" class="dlg" aria-label="Ficha do jogo"></dialog>
 </body>
 </html>

@@ -14,3 +14,8 @@ Página: https://1921riuler.github.io/guia-brasileirao-2027/
 Para atualizar (dia, horário, estádio, nova versão do PDF): refaça o `tabela_2027.json`, copie as rodadas para o `dados.json` e faça o commit.
 
 **Escudos:** pasta `escudos/` (webp 96 px). 18 vieram de `monte-seu-time` e `guia-conmebol`; Novorizontino e Vila Nova, da Wikimedia Commons (páginas do clube na Wikipédia). Escudo novo: arquivo `.webp` em `escudos/` e entrada no mapa `SLUG` do `index.html`.
+
+## Ficha do jogo, agenda com as copas e "meu time"
+
+- `extras.json` (gerado por `ins_extras.py`): histórico de confronto direto entre os 20 clubes (Série A, Copa do Brasil, Libertadores e Sul-Americana, 2015-2026) e a agenda de copas de cada clube, com as premissas de `copas2027.py`.
+- `extras.js`: ficha do jogo (clique em qualquer jogo), agenda completa por clube com exportação `.ics` e o cartão "Seu time" (clube guardado no navegador, em `localStorage`).
