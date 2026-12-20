@@ -6,6 +6,8 @@ Página: https://1921riuler.github.io/guia-brasileirao-2027/
 
 - **Tabela:** tabela básica da CBF, divulgada em 19/12/2026 (só janela de datas por rodada).
 - **Projeção:** `projecao.json` (probabilidades por jogo e por clube, posições finais, backtest). Modelo LightGBM de gols + valor de mercado + Elo + forma + mando, simulação Monte Carlo de 20 mil temporadas; efeito de semana de copa como ajuste explícito.
+- **Insights:** `insights.json` + `insights.js` (dez painéis). Scripts em `Riuler\fut_data\guia_2027\projecao`: `ins_sim.py` (decisão do campeonato, pontos que bastam, calendário, zebras, risco de técnico), `ins_decisivos.py` (jogos decisivos), `ins_reforco.py`, `ins_dados.py` (perfil, promovidos, viagem), `ins_promo_modelo.py`, `ins_tecnico.py`; `exportar_insights.py` junta tudo no `insights.json`.
+- **Acompanhamento:** `acompanhamento.json`, gerado por `acompanhar.py` depois de cada rodada (atualizar `dados/calendario.csv` antes). Sem jogos, a tela mostra só a explicação. `acompanhar.py --teste N` simula N rodadas para testar a tela (grava fora do site).
 - **Código da projeção** (`Riuler\fut_data\guia_2027\projecao`): `dataset.py` → `modelos.py estatico` e `modelos.py dinamico` → `validar_temporada.py` → `projecao_2027.py` → `exportar.py` (grava o `projecao.json`). Refazer depois da janela de janeiro.
 - **Código:** `gerar_tabela.py` lê o PDF e grava o JSON (em `Riuler\fut_data\guia_2027`).
 

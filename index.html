@@ -105,6 +105,63 @@ tbody tr:hover td{background:rgba(255,255,255,.035)}
 .sim-jogo>span:nth-child(5){display:flex}
 .pbar{height:12px}
 @media(max-width:600px){.e{width:18px;height:18px}.kpis>div{min-width:140px}.faixa button{width:46px;height:46px}.fichatopo b{font-size:26px}.e.g{width:48px;height:48px}}
+
+/* insights */
+.resposta{background:linear-gradient(135deg,rgba(67,196,147,.16),rgba(67,196,147,.05));border:1px solid rgba(67,196,147,.35);border-radius:12px;padding:14px 16px;font-size:17px;line-height:1.5;margin:6px 0 16px}
+.resposta b{color:var(--accent)}
+.leia,.cuidado{font-size:14px;color:var(--muted);margin:12px 0;max-width:80ch}
+.leia b{color:var(--fg)}.cuidado{border-left:3px solid var(--warn);padding-left:10px}.cuidado b{color:var(--warn)}
+.ins-painel{margin-top:14px}
+.ins-painel h3{font-size:28px;margin-bottom:6px}
+.ins-painel h4{font:700 19px var(--display);margin:18px 0 4px}
+.ins-menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.ins-grupo{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px}
+.ins-grupo h4{margin:2px 4px 8px;font:600 12px var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.ins-btn{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:transparent;color:var(--fg);border:1px solid transparent;border-radius:9px;padding:8px;font:inherit;font-size:15px;cursor:pointer}
+.ins-btn i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font:700 12px var(--body);font-style:normal;color:var(--muted)}
+.ins-btn:hover{background:rgba(255,255,255,.04)}
+.ins-btn.on{background:rgba(67,196,147,.12);border-color:rgba(67,196,147,.45)}
+.ins-btn.on i{background:var(--accent);color:#06130e;border-color:var(--accent)}
+.pills{display:inline-flex;flex-wrap:wrap;gap:6px}
+.pills button{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:99px;padding:6px 13px;font:inherit;font-size:14px;cursor:pointer}
+.pills button.on{background:var(--accent);color:#06130e;border-color:var(--accent);font-weight:600}
+.ctl2{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;margin:10px 0}
+.ctl2 .rot{font-size:13px;color:var(--muted);margin-right:8px}
+.ctl2 input[type=range]{flex:1 1 220px;max-width:420px;accent-color:var(--accent)}
+.grande{font:800 28px var(--display)}
+.x{color:var(--muted);font-size:13px}
+.decs{display:grid;gap:8px;margin-top:6px}
+.dec{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.1fr) minmax(0,.9fr);gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.dec-t{font-size:15px}.dec-t small{display:block;color:var(--muted);font-size:12px}
+.dec-v{display:flex;gap:14px;justify-content:space-around}.dec-v span{text-align:center}.dec-v small{display:block;font-size:11px;color:var(--muted)}.dec-v b{font:700 20px var(--display)}
+.dec-v.dois{justify-content:space-between}.dec-v.dois span{text-align:left}.dec-v.dois b{font-size:17px}
+.dec-b small{display:block;margin-top:3px;font-size:12px;color:var(--muted);text-align:right}
+@media(max-width:760px){.dec{grid-template-columns:1fr}.dec-b small{text-align:left}}
+.svg{width:100%;height:auto;display:block;margin:8px 0}
+.leg,.legcor{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);margin:4px 0}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legcor{align-items:center}.legcor i{display:inline-block;width:110px;height:10px;border-radius:5px;background:linear-gradient(90deg,hsl(8 55% 34%),hsl(80 55% 36%),hsl(158 55% 38%))}
+.legcor i.ok{width:auto;height:auto;background:none;color:var(--accent)}.legcor i.cai{width:auto;height:auto;background:none;color:var(--hot)}
+.persist td small{display:block;color:var(--muted);font-size:11px}
+.persist td b{font-size:15px}
+.meds{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0}
+.med{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}.med span{display:block;font-size:12px;color:var(--muted)}.med b{display:block;font:700 26px/1.2 var(--display);margin-bottom:6px}
+.strip{display:grid;grid-template-columns:repeat(19,minmax(0,1fr));gap:4px;margin:8px 0}
+.cel{border-radius:8px;padding:3px 1px 4px;text-align:center;font-size:11px;font-weight:700;color:#0b1210;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:default}
+.cel small{font-size:9px;font-weight:600;opacity:.75}.cel img{width:18px;height:18px;object-fit:contain;background:rgba(255,255,255,.88);border-radius:50%;padding:1px}
+@media(max-width:760px){.strip{grid-template-columns:repeat(10,minmax(0,1fr))}}
+.perfs{display:grid;gap:8px}
+.perf{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.9fr);gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.perf-t small,.perf-v small{display:block;font-size:12px;color:var(--muted)}.perf-v b{font:700 22px var(--display)}.perf-v.nd{color:var(--muted);grid-column:2/-1;font-size:14px}
+.gauge{position:relative;height:8px;border-radius:4px;background:var(--line)}.gauge u{position:absolute;left:50%;top:-2px;width:1px;height:12px;background:var(--muted)}.gauge i{position:absolute;top:-4px;width:6px;height:16px;border-radius:3px;background:var(--fg);transform:translateX(-50%)}
+.perf-tag{font-size:13px;color:var(--muted)}
+@media(max-width:760px){.perf{grid-template-columns:1fr 1fr}.perf-t{grid-column:1/-1}}
+.chipz{font-size:11px;padding:1px 8px;border-radius:99px;background:rgba(110,168,255,.15);color:var(--away)}.chipz.eq{background:rgba(242,193,78,.15);color:var(--warn)}
+.anos{display:flex;flex-wrap:wrap;gap:10px 16px}.ano{text-align:center}.ano small{display:block;font-size:11px;color:var(--muted)}.ano i{font-style:normal;font-size:14px;letter-spacing:1px}.ano .ok{color:var(--accent)}.ano .cai{color:var(--hot)}
+.tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:10px 0}
+.passo{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:4px}.passo i{font:700 13px var(--body);font-style:normal;color:#06130e;background:var(--accent);width:24px;height:24px;border-radius:50%;display:grid;place-items:center}.passo span{color:var(--muted);font-size:14px}
+.duas2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:14px}.sur{padding-left:18px;font-size:14px}
+th small{font-weight:400;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -112,12 +169,12 @@ tbody tr:hover td{background:rgba(255,255,255,.035)}
  <div class="wrap">
   <div class="topo"><a href="https://1921riuler.github.io/">@1921riuler</a><span id="atualizado"></span></div>
   <h1 id="manchete">Guia do Brasileirão 2027</h1>
-  <p>A tabela básica da CBF saiu em 19/12/2026. Aqui estão as 38 rodadas, os 20 clubes, a projeção da temporada com aprendizado de máquina, um simulador de cenários e o que a nossa base de dados já mostra sobre o campeonato.</p>
+  <p>A tabela básica da CBF saiu em 19/12/2026. Aqui estão as 38 rodadas, os 20 clubes, a projeção da temporada com aprendizado de máquina, dez painéis de insights, um simulador de cenários, o acompanhamento da temporada e o que a nossa base de dados já mostra sobre o campeonato.</p>
   <div class="kpis" id="kpis"></div>
   <div class="faixa" id="faixa" aria-label="Os 20 clubes: clique para ver a agenda e a previsão"></div>
  </div>
 </header>
-<nav class="menu"><div><a href="#calendario">Calendário</a><a href="#times">Clubes</a><a href="#projecao">Projeção</a><a href="#jogos">Tabela de jogos</a><a href="#simulador">Simulador</a><a href="#regulamento">Regulamento</a><a href="#base">Base de dados</a><a href="#modelo">Modelo</a></div></nav>
+<nav class="menu"><div><a href="#calendario">Calendário</a><a href="#times">Clubes</a><a href="#projecao">Projeção</a><a href="#insights">Insights</a><a href="#jogos">Tabela de jogos</a><a href="#simulador">Simulador</a><a href="#acompanhe">Acompanhe</a><a href="#regulamento">Regulamento</a><a href="#base">Base de dados</a><a href="#modelo">Modelo</a></div></nav>
 
 <section class="band" id="calendario">
  <div class="wrap">
@@ -164,6 +221,16 @@ tbody tr:hover td{background:rgba(255,255,255,.035)}
   <h3 style="margin-top:30px">Onde cada clube termina</h3>
   <p class="sub">Chance de cada posição final. Quanto mais forte o verde, maior a chance.</p>
   <div class="scroll painel"><table class="heat" id="heat"></table></div>
+ </div>
+</section>
+
+<section class="band" id="insights">
+ <div class="wrap">
+  <h2>Insights</h2>
+  <p class="intro">Dez respostas que a tabela e as estatísticas simples não dão: quais jogos decidem o campeonato, quando ele se decide, quantos pontos bastam, onde o calendário aperta e muito mais. Escolha uma pergunta.</p>
+  <div class="ctl"><label for="ins-clube">Clube em foco</label><select id="ins-clube"></select><span class="nota">vale para os painéis que olham um clube</span></div>
+  <div class="ins-menu" id="ins-menu"></div>
+  <div class="painel ins-painel" id="ins-painel"><p class="nota">Carregando…</p></div>
  </div>
 </section>
 
@@ -215,6 +282,14 @@ tbody tr:hover td{background:rgba(255,255,255,.035)}
   </div>
   <h3 style="margin-top:26px">Resultados dos jogos</h3>
   <div id="sim-jogos" style="margin-top:8px"></div>
+ </div>
+</section>
+
+<section class="band" id="acompanhe">
+ <div class="wrap">
+  <h2>Acompanhe a temporada</h2>
+  <p class="intro">O modelo se expõe ao longo do ano: depois de cada rodada, o quanto ele acertou e como a projeção mudou.</p>
+  <div class="painel" id="acomp"></div>
  </div>
 </section>
 
@@ -327,11 +402,14 @@ tbody tr:hover td{background:rgba(255,255,255,.035)}
    <li>A projeção usa os elencos de hoje. A janela de janeiro muda tudo; o modelo precisa ser refeito depois dela.</li>
    <li>O valor de mercado dos quatro que subiram é estimado (€ 8 mi, a mediana dos promovidos anteriores), porque a Série B não tem valores confiáveis. Os estádios deles também ainda não entraram.</li>
    <li>O efeito da semana de copa é pequeno e incerto. Ele entra como ajuste explícito, não como variável do modelo, porque não melhorou a previsão fora da amostra. As quartas, semis e final da Copa do Brasil e as fases finais continentais ficaram de fora, e as chances de avanço nas copas são premissas nossas.</li>
+   <li>Os insights vêm da mesma simulação e das nossas outras análises, com os limites de cada uma: o efeito de um reforço é uma associação do histórico, o risco de troca de técnico não conhece trocas entre dezembro e janeiro, e o perfil de estilo do clube usa dados de 2024 a 2026 que mudam pouco de um ano para o outro. Os promovidos não têm perfil de estilo nem técnico registrado.</li>
+   <li>A tela "Acompanhe a temporada" só passa a ter números depois da 1ª rodada, em 27/01/2027.</li>
    <li>O Plano Geral de Ação da CBF (operação dos jogos) não foi lido.</li>
   </ul>
   <h2 style="margin-top:34px">Método</h2>
   <p>A tabela vem do PDF "Tabela Básica - Brasileiro Série A 2027" da CBF, lido pelo script <code>gerar_tabela.py</code>. Cada rodada tem 10 jogos pela ordem das referências, e o script confere que cada rodada fecha com 20 clubes sem repetição. O returno repete o turno com o mando invertido (rodada r e r + 19), e nenhum clube passa de dois jogos seguidos em casa ou fora.</p>
   <p>A projeção combina um modelo de gols (LightGBM, com Poisson) com o valor de mercado do elenco, o Elo, a forma e o mando. Foi testada jogo a jogo de 2021 a 2026 (2.279 partidas), sempre treinando só com o passado, e a temporada inteira é simulada 20 mil vezes (Monte Carlo, com choque de força por time). Os scripts estão em <code>fut_data/guia_2027/projecao</code>.</p>
+  <p>Os insights vêm de 100 mil temporadas simuladas (jogos decisivos: 30 mil, trocando só o resultado do jogo; reforço: 8 mil por cenário), de um modelo de risco de troca de técnico ajustado em 2020-2026 e testado fora da amostra, e das análises de bola parada, fim de jogo, goleiros, mando e desfalques. Os dados ficam em <code>insights.json</code> e o código em <code>ins_*.py</code>.</p>
  </div>
 </section>
 
@@ -343,6 +421,7 @@ tbody tr:hover td{background:rgba(255,255,255,.035)}
  </div>
 </footer>
 
+<script src="insights.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
@@ -574,10 +653,11 @@ fetch('dados.json', {cache: 'no-cache'}).then(r => r.json()).then(async d => {
   $('atualizado').textContent = 'Atualizado em ' + dataBR(PJ.gerado_em);
   const sel = $('clube');
   sel.innerHTML = d.clubes.map(c => c.nome).sort((a, b) => a.localeCompare(b, 'pt')).map(n => `<option${n === FOCO ? ' selected' : ''}>${esc(n)}</option>`).join('');
-  sel.addEventListener('change', () => { FOCO = sel.value; agenda(); rodadas(); projecao(); });
+  sel.addEventListener('change', () => { FOCO = sel.value; agenda(); rodadas(); projecao(); if (typeof insFoco === 'function') insFoco(); });
   $('faixa').innerHTML = [...d.clubes].sort((a, b) => a.nome.localeCompare(b.nome, 'pt')).map(c => `<button type="button" class="${c.subiu ? 'novo' : ''}" data-n="${esc(c.nome)}" title="${esc(c.nome)}: ver agenda e previsão"><img src="${escSrc(c.nome)}" alt="${esc(c.nome)}"></button>`).join('');
   $('faixa').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; sel.value = b.dataset.n; sel.dispatchEvent(new Event('change')); $('jogos').scrollIntoView({behavior: 'smooth'}); });
   cabecalho(); clubes(); projecao(); agenda(); classicos(); rodadas(); simUI(); modeloUI();
+  if (typeof iniciaInsights === 'function') iniciaInsights();
 }).catch(e => { $('manchete').textContent = 'Não foi possível carregar os dados'; console.error(e); });
 </script>
 <script data-goatcounter="https://1921riuler.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
