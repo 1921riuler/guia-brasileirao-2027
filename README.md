@@ -5,6 +5,8 @@ Tabela das 38 rodadas, os 20 clubes, a pausa da Copa Feminina, clássicos, agend
 Página: https://1921riuler.github.io/guia-brasileirao-2027/
 
 - **Tabela:** tabela básica da CBF, divulgada em 19/12/2026 (só janela de datas por rodada).
+- **Projeção:** `projecao.json` (probabilidades por jogo e por clube, posições finais, backtest). Modelo LightGBM de gols + valor de mercado + Elo + forma + mando, simulação Monte Carlo de 20 mil temporadas; efeito de semana de copa como ajuste explícito.
+- **Código da projeção** (`Riuler\fut_data\guia_2027\projecao`): `dataset.py` → `modelos.py estatico` e `modelos.py dinamico` → `validar_temporada.py` → `projecao_2027.py` → `exportar.py` (grava o `projecao.json`). Refazer depois da janela de janeiro.
 - **Código:** `gerar_tabela.py` lê o PDF e grava o JSON (em `Riuler\fut_data\guia_2027`).
 
 Para atualizar (dia, horário, estádio, nova versão do PDF): refaça o `tabela_2027.json`, copie as rodadas para o `dados.json` e faça o commit.

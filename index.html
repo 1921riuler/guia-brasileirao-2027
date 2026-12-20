@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Guia do Brasileirão 2027</title>
+<title>Guia do Brasileirão 2027: tabela, projeção e simulador</title>
 <meta name="description" content="Tudo sobre o Brasileirão Série A 2027: tabela das 38 rodadas, os 20 clubes, a pausa da Copa Feminina, clássicos, agenda de cada clube e o que a nossa base de dados já mostra sobre o campeonato.">
 <meta name="claude:search" content="Guia do Campeonato Brasileiro Série A 2027: tabela básica da CBF com as 38 rodadas e 380 jogos, janela de datas de cada rodada, clubes participantes (16 que ficaram e 4 que subiram da Série B), rebaixados de 2026, pausa de 41 dias para a Copa do Mundo Feminina, clássicos por rodada, agenda de cada clube, regulamento (listas de inscrição) e achados sobre mando de campo, público, calendário e previsão.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,8 +26,7 @@ header p,.intro{color:var(--muted);max-width:68ch;margin:12px 0 0}
 .kpis{display:flex;flex-wrap:wrap;gap:18px 44px;margin-top:22px}
 .kpis b{display:block;font:700 44px/1 var(--display)}
 .kpis span{font-size:14px;color:var(--muted);max-width:28ch;display:block}
-.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:20px;align-items:start}
-@media(max-width:900px){.duas{grid-template-columns:minmax(0,1fr)}}
+.duas{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:20px;align-items:start}
 .painel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
 .sub{font-size:14px;color:var(--muted);margin:2px 0 12px}
 .scroll{overflow-x:auto}
@@ -48,6 +47,29 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:8px
 summary{cursor:pointer}
 details table{margin:8px 0}
 .aviso{border-left:4px solid var(--warn);background:var(--surface);border-radius:8px;padding:12px 14px;margin:14px 0;max-width:72ch}
+
+.pbar{display:flex;height:10px;border-radius:5px;overflow:hidden;min-width:120px;background:var(--line)}
+.pbar i{display:block;height:100%}
+.pct{font-variant-numeric:tabular-nums}
+.heat td{padding:0;border:1px solid var(--bg);text-align:center;font-size:11px;min-width:30px;height:26px;color:#06130e}
+.heat th{padding:4px 2px;font-size:11px;text-align:center}
+.heat td:first-child{padding:0 8px;text-align:left;color:var(--fg);font-size:13px;white-space:nowrap;border:0}
+.ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0 14px}
+.ficha div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+.ficha b{display:block;font:700 26px/1.1 var(--display)}
+.ficha span{font-size:12px;color:var(--muted)}
+.chip{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;background:rgba(242,193,78,.18);color:var(--warn);margin-left:4px;white-space:nowrap}
+.sim-jogo{display:grid;grid-template-columns:minmax(0,1fr) 44px 14px 44px minmax(0,1fr) auto;gap:6px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line);font-size:14px}
+.sim-jogo .a{text-align:right}
+.sim-jogo input{width:44px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:4px;text-align:center;font:inherit}
+.sim-jogo button,.btn{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:3px 7px;font:inherit;font-size:12px;cursor:pointer}
+.btn.pri{background:var(--accent);color:#06130e;border-color:var(--accent);font-weight:600;padding:8px 16px;font-size:15px}
+.sim-jogo.fixo{background:rgba(67,196,147,.08)}
+.pos{color:var(--accent)}.neg{color:var(--hot)}
+.barra{height:8px;border-radius:4px;background:var(--line);min-width:70px;overflow:hidden}.barra i{display:block;height:100%;background:var(--accent)}
+.barra.h i{background:var(--hot)}.barra.s i{background:var(--away)}
+label.chk{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--muted)}
+.dest td{font-size:14px}
 footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 footer a{color:var(--muted)}
 @media(max-width:600px){table{font-size:13px}td,th{padding:6px 4px}}
@@ -58,7 +80,7 @@ footer a{color:var(--muted)}
  <div class="wrap">
   <div class="topo"><a href="https://1921riuler.github.io/">@1921riuler</a><span id="atualizado"></span></div>
   <h1 id="manchete">Guia do Brasileirão 2027</h1>
-  <p>A tabela básica da CBF saiu em 19/12/2026. Aqui estão as 38 rodadas, os 20 clubes, a pausa da Copa Feminina e o que a nossa base de dados já mostra sobre o campeonato.</p>
+  <p>A tabela básica da CBF saiu em 19/12/2026. Aqui estão as 38 rodadas, os 20 clubes, a projeção da temporada com aprendizado de máquina, um simulador de cenários e o que a nossa base de dados já mostra sobre o campeonato.</p>
   <div class="kpis" id="kpis"></div>
  </div>
 </header>
@@ -99,13 +121,31 @@ footer a{color:var(--muted)}
 
 <section class="band">
  <div class="wrap">
+  <h2>Projeção da temporada</h2>
+  <p class="intro" id="proj-intro"></p>
+  <div class="scroll painel" style="margin-top:16px">
+   <table id="proj"><thead><tr><th>Clube</th><th>Pontos esperados</th><th>Posição média</th><th>Título</th><th>Libertadores (1º-5º)</th><th>Sul-Americana (6º-11º)</th><th>Rebaixamento (17º-20º)</th></tr></thead><tbody></tbody></table>
+  </div>
+  <p class="nota">Faixa de pontos: do 10º ao 90º percentil das 20 mil temporadas simuladas. Libertadores e Sul-Americana seguem a classificação final do campeonato; as vagas por Copa do Brasil e Libertadores podem redistribuir as últimas posições (regra do regulamento).</p>
+  <h3 style="margin-top:30px">Onde cada clube termina</h3>
+  <p class="sub">Chance de cada posição final. Quanto mais forte o verde, maior a chance.</p>
+  <div class="scroll painel"><table class="heat" id="heat"></table></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
   <h2>Tabela de jogos</h2>
   <p class="intro">A tabela básica traz os 380 jogos e o mando de cada um. Ela dá só a janela de datas de cada rodada: dia, horário, estádio e transmissão ainda serão definidos pela CBF.</p>
   <div class="duas">
    <div class="painel">
-    <h3>Agenda de um clube</h3>
+    <h3>Agenda e previsão de um clube</h3>
     <div class="ctl"><label for="clube">Clube</label><select id="clube"></select></div>
-    <div class="scroll"><table><thead><tr><th>Rod.</th><th>Janela de datas</th><th>Mando</th><th>Adversário</th></tr></thead><tbody id="agenda"></tbody></table></div>
+    <div class="ficha" id="ficha"></div>
+    <div class="scroll"><table><thead><tr><th>Rod.</th><th>Janela de datas</th><th>Mando</th><th>Adversário</th><th>Vitória · empate · derrota</th><th>Placar provável</th><th>Copa na semana</th></tr></thead><tbody id="agenda"></tbody></table></div>
+    <h3 style="margin-top:22px;font-size:20px">Elenco atual</h3>
+    <div class="scroll"><table class="dest"><tbody id="destaques"></tbody></table></div>
+    <p class="nota" id="destaques-nota"></p>
     <p class="nota" id="agenda-nota"></p>
    </div>
    <div class="painel">
@@ -118,6 +158,28 @@ footer a{color:var(--muted)}
   <h3 style="margin-top:34px">As 38 rodadas</h3>
   <div id="rodadas" style="margin-top:10px"></div>
   <div class="aviso nota">O PDF da CBF rotula o jogo de referência 330 como rodada 34. Pela ordem das referências ele é o 10º jogo da rodada 33 (Vila Nova x Novorizontino), e foi assim que a página o trata: só assim cada rodada fecha com 20 clubes sem repetição.</div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Simulador: e se...?</h2>
+  <p class="intro">Defina o resultado de qualquer jogo da temporada e veja como mudam as chances de todos os clubes. Os jogos que você não preencher são sorteados pelo modelo, 5 mil vezes. Sem nenhum resultado fixo, o simulador reproduz a projeção acima.</p>
+  <div class="painel" style="margin-top:16px">
+   <div class="ctl">
+    <label for="sim-clube">Atalhos para</label><select id="sim-clube"></select>
+    <button class="btn" id="sim-vence-casa">Vence todos em casa</button>
+    <button class="btn" id="sim-vence-tudo">Vence todos os jogos</button>
+    <button class="btn" id="sim-vence-1t">Vence o 1º turno</button>
+    <button class="btn" id="sim-limpa">Limpar tudo</button>
+   </div>
+   <div class="ctl"><label class="chk"><input type="checkbox" id="sim-copa" checked> Considerar a semana de copa</label>
+    <button class="btn pri" id="sim-rodar">Simular</button><span class="nota" id="sim-status"></span></div>
+   <div class="scroll"><table id="sim-res"><thead><tr><th>Clube</th><th>Pontos esperados</th><th>Título</th><th>Libertadores</th><th>Sul-Americana</th><th>Rebaixamento</th></tr></thead><tbody></tbody></table></div>
+   <p class="nota">As variações (em pontos percentuais) comparam com a projeção sem resultados fixos. Resultados com placar: use as caixas, ou os botões V (1x0), E (1x1) e D (0x1).</p>
+  </div>
+  <h3 style="margin-top:26px">Resultados dos jogos</h3>
+  <div id="sim-jogos" style="margin-top:8px"></div>
  </div>
 </section>
 
@@ -189,15 +251,52 @@ footer a{color:var(--muted)}
 
 <section class="band">
  <div class="wrap texto">
+  <h2>Como a projeção foi feita</h2>
+  <p>A projeção usa um modelo de gols esperados para cada um dos 380 jogos e simula a temporada 20 mil vezes. Em cada simulação os clubes também mudam de força um pouco, porque a força de um time não é conhecida com certeza e muda ao longo do ano.</p>
+  <h3 style="margin-top:20px">O que entra no modelo</h3>
+  <ul>
+   <li><b>Força pelos resultados:</b> ataque e defesa de cada clube (modelo de Poisson do Chances do Brasileirão), um rating Elo e a forma nos últimos cinco jogos.</li>
+   <li><b>Mando de campo:</b> cada jogo é previsto separadamente para quem joga em casa e para quem joga fora.</li>
+   <li><b>Time atual:</b> o valor de mercado dos 20 jogadores mais valiosos de cada elenco, com as transferências de 2026 já descontadas. Os quatro clubes que subiram não têm valores confiáveis no Transfermarkt; para eles foi usado o valor típico de um promovido (€ 8 milhões), e isso aumenta a incerteza sobre eles.</li>
+   <li><b>Semana de copa:</b> jogos de Libertadores, Sul-Americana, Supercopa e Copa do Brasil dentro de 3 dias da rodada. Detalhes e premissas abaixo.</li>
+   <li><b>Aprendizado de máquina:</b> um LightGBM treinado em 4.179 jogos da Série A (2016-2026) prevê os gols de cada lado a partir dessas variáveis.</li>
+  </ul>
+  <h3 style="margin-top:20px">O quanto o modelo acerta (testado só com o passado)</h3>
+  <p>Cada temporada de 2021 a 2026 foi prevista por modelos que só viam as anteriores. Quanto menor o log-loss, melhor.</p>
+  <div class="scroll painel"><table id="bt"><thead><tr><th>Modelo</th><th>Log-loss (jogo, pré-temporada)</th><th>Log-loss (jogo, semana a semana)</th></tr></thead><tbody></tbody></table></div>
+  <p id="bt-nota"></p>
+  <div class="aviso nota" id="ml-aviso"></div>
+  <h3 style="margin-top:20px">E a temporada inteira?</h3>
+  <p id="val-txt"></p>
+  <div class="scroll painel"><table id="cal"><thead><tr><th>Resultado</th><th>Faixa prevista</th><th>Casos</th><th>Previsto</th><th>Aconteceu</th></tr></thead><tbody></tbody></table></div>
+  <h3 style="margin-top:20px">Semana de copa</h3>
+  <p id="copa-txt"></p>
+  <ul id="copa-premissas"></ul>
+  <h3 style="margin-top:20px">O que o modelo não sabe</h3>
+  <ul>
+   <li>Contratações e saídas da janela de janeiro, lesões, suspensões e trocas de técnico em 2027.</li>
+   <li>Quem avança nas copas: usei probabilidades fixas (abaixo). Quartas, semifinais e finais da Copa do Brasil e as fases finais da Libertadores e da Sul-Americana depois das oitavas não entram, porque as datas não estão confirmadas.</li>
+   <li>Desempate por confronto direto e por cartões: no sorteio. Afeta só empates exatos em pontos, vitórias, saldo e gols.</li>
+   <li>O mercado de apostas ainda prevê melhor que modelos como este. Nenhuma probabilidade aqui é garantia.</li>
+  </ul>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap texto">
   <h2>Limites</h2>
   <ul>
    <li>A tabela é a básica: só janela de datas por rodada. Dia, horário, estádio e transmissão virão depois, aos poucos.</li>
    
-   <li>Ainda não há ficha por clube nem estádios dos quatro que subiram.</li>
+   <li>Probabilidade não é garantia. O acerto do desfecho de um jogo fica perto de 49%, e o mercado de apostas ainda erra menos que o nosso modelo.</li>
+   <li>A projeção usa os elencos de hoje. A janela de janeiro muda tudo; o modelo precisa ser refeito depois dela.</li>
+   <li>O valor de mercado dos quatro que subiram é estimado (€ 8 mi, a mediana dos promovidos anteriores), porque a Série B não tem valores confiáveis. Os estádios deles também ainda não entraram.</li>
+   <li>O efeito da semana de copa é pequeno e incerto. Ele entra como ajuste explícito, não como variável do modelo, porque não melhorou a previsão fora da amostra. As quartas, semis e final da Copa do Brasil e as fases finais continentais ficaram de fora, e as chances de avanço nas copas são premissas nossas.</li>
    <li>O Plano Geral de Ação da CBF (operação dos jogos) não foi lido.</li>
   </ul>
   <h2 style="margin-top:34px">Método</h2>
   <p>A tabela vem do PDF "Tabela Básica - Brasileiro Série A 2027" da CBF, lido pelo script <code>gerar_tabela.py</code>. Cada rodada tem 10 jogos pela ordem das referências, e o script confere que cada rodada fecha com 20 clubes sem repetição. O returno repete o turno com o mando invertido (rodada r e r + 19), e nenhum clube passa de dois jogos seguidos em casa ou fora.</p>
+  <p>A projeção combina um modelo de gols (LightGBM, com Poisson) com o valor de mercado do elenco, o Elo, a forma e o mando. Foi testada jogo a jogo de 2021 a 2026 (2.279 partidas), sempre treinando só com o passado, e a temporada inteira é simulada 20 mil vezes (Monte Carlo, com choque de força por time). Os scripts estão em <code>fut_data/guia_2027/projecao</code>.</p>
  </div>
 </section>
 
@@ -213,20 +312,27 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const num = x => (Object.is(x, -0) ? 0 : x);
 const sinal = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(num(n));
+const sinal2 = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(num(n)).toFixed(2).replace('.', ',');
 const dataBR = s => s.split('-').reverse().join('/');
-let D, FOCO = 'Cruzeiro';
+const pc = (x, d = 0) => (x * 100).toFixed(d).replace('.', ',') + '%';
+const pcs = x => x < 0.005 ? '<1%' : x > 0.995 ? '>99%' : pc(x, x < 0.1 ? 1 : 0);
+const f1 = x => x.toFixed(1).replace('.', ',');
+const f2 = x => x.toFixed(2).replace('.', ',');
+const f4 = x => x == null ? '' : x.toFixed(4).replace('.', ',');
+let D, PJ, FOCO = 'Cruzeiro', CL = {}, JG = {};
 
 function jogoDe(r, t) { return r.jogos.find(j => j.mandante === t || j.visitante === t); }
+const chave = (rod, m, v) => rod + '|' + m + '|' + v;
 
 function cabecalho() {
-  const R = D.rodadas;
-  const j = jogoDe(R[0], 'Cruzeiro'), u = jogoDe(R[37], 'Cruzeiro');
-  $('manchete').textContent = 'O Brasileirão 2027 abre em 27 de janeiro e para 41 dias para a Copa Feminina';
+  const R = D.rodadas, top = [...PJ.clubes].sort((a, b) => b.p_titulo - a.p_titulo);
+  const cru = CL['Cruzeiro'];
+  $('manchete').textContent = `${top[0].nome} e ${top[1].nome} lideram a projeção do Brasileirão 2027; o Cruzeiro tem ${pc(cru.p_titulo)} de chance de título`;
   $('kpis').innerHTML = [
     ['380', 'jogos em 38 rodadas, de 27/01 a 01/12 de 2027'],
-    ['41 dias', 'de pausa entre a 19ª e a 20ª rodada'],
-    ['máx. 2', 'jogos seguidos em casa ou fora para qualquer clube'],
-    ['4', 'clubes que subiram da Série B: ' + D.clubes.filter(c => c.subiu).map(c => c.nome).join(', ')],
+    [pc(top[0].p_titulo), `chance de título do ${top[0].nome}, favorito do modelo`],
+    [pc(cru.p_lib), 'chance do Cruzeiro de terminar entre os 5 primeiros (Libertadores 2028)'],
+    ['41 dias', 'de pausa entre a 19ª e a 20ª rodada, para a Copa do Mundo Feminina'],
   ].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
   $('antes').textContent = R[18].janela.replace(/ \(\w+\)/g, '');
   $('depois').textContent = R[19].janela.replace(/ \(\w+\)/g, '');
@@ -238,46 +344,199 @@ function clubes() {
   $('rebaixados').textContent = 'Rebaixados em 2026: ' + D.rebaixados.map(([n, p]) => `${n} (${p} pts)`).join(', ') + '.';
 }
 
+/* ---------- projeção ---------- */
+function barraPct(x, cls = '') { return `<div style="display:flex;align-items:center;gap:8px;justify-content:flex-end"><span class="pct">${pcs(x)}</span><div class="barra ${cls}" style="width:70px"><i style="width:${Math.min(100, x * 100)}%"></i></div></div>`; }
+
+function projecao() {
+  const L = [...PJ.clubes].sort((a, b) => b.pts_esp - a.pts_esp);
+  $('proj-intro').textContent = `Probabilidades de ${PJ.n_sim.toLocaleString('pt-BR')} temporadas simuladas com o modelo da seção "Como a projeção foi feita". Elas valem para o que se sabe em ${dataBR(PJ.gerado_em)}, antes da janela de janeiro.`;
+  $('proj').querySelector('tbody').innerHTML = L.map(c =>
+    `<tr class="${c.nome === FOCO ? 'foco' : ''}"><td>${esc(c.nome)}${c.novo ? ' <span class="chip">subiu</span>' : ''}</td>
+     <td>${f1(c.pts_esp)} <small style="color:var(--muted)">(${c.pts_p10}-${c.pts_p90})</small></td><td>${f1(c.pos_media)}</td>
+     <td>${barraPct(c.p_titulo)}</td><td>${barraPct(c.p_lib)}</td><td>${barraPct(c.p_sula, 's')}</td><td>${barraPct(c.p_z4, 'h')}</td></tr>`).join('');
+  const cab = '<thead><tr><th></th>' + [...Array(20)].map((_, i) => `<th>${i + 1}º</th>`).join('') + '</tr></thead>';
+  const maxv = Math.max(...L.flatMap(c => c.dist_pos));
+  $('heat').innerHTML = cab + '<tbody>' + L.map(c => '<tr><td>' + esc(c.nome) + '</td>' + c.dist_pos.map((p, i) => {
+    const a = Math.min(1, p / maxv);
+    return `<td style="background:rgba(67,196,147,${(a * 0.95).toFixed(2)})" title="${esc(c.nome)}: ${pc(p, 1)} de terminar em ${i + 1}º">${p >= 0.03 ? Math.round(p * 100) : ''}</td>`;
+  }).join('') + '</tr>').join('') + '</tbody>';
+}
+
+/* ---------- agenda e ficha do clube ---------- */
+function ficha(t) {
+  const c = CL[t];
+  const hist = Object.entries(c.historico).map(([a, [p, pts]]) => `${a}: ${p}º (${pts} pts)`).join(' · ') || 'sem Série A nesses anos';
+  const media = PJ.clubes.reduce((s, x) => s + x.pts_esp, 0) / 20;
+  $('ficha').innerHTML = [
+    [`${f1(c.pts_esp)}`, `pontos esperados (${c.pts_p10} a ${c.pts_p90})`], [`${f1(c.pos_media)}º`, 'posição média'],
+    [pcs(c.p_titulo), 'título'], [pcs(c.p_lib), 'Libertadores (1º-5º)'], [pcs(c.p_sula), 'Sul-Americana (6º-11º)'], [pcs(c.p_z4), 'rebaixamento'],
+    [`€ ${f1(c.valor_m)} mi`, c.valor_estimado ? 'valor do elenco (estimado: dados insuficientes)' : 'valor de mercado dos 20 mais valiosos'],
+    [f1(c.pts_adversarios), `pontos esperados dos adversários, em média (média da liga: ${f1(media)})`],
+    [sinal2(c.efeito_copa_pts), 'pontos por causa da semana de copa'],
+  ].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('') + `<div style="grid-column:1/-1"><span>Posição nas últimas temporadas: ${hist}</span></div>`;
+  const d = c.destaques || [];
+  const sb = d.length && d[0].serie_b;
+  $('destaques').innerHTML = d.length ? '<tr><th class="l">Jogador</th><th>Pos.</th><th>Idade</th><th>' + (sb ? 'Nota (Série B 2026)' : 'Valor') + '</th><th>' + (sb ? 'Minutos' : 'Contrato até') + '</th></tr>' +
+    d.map(p => `<tr><td class="l">${esc(p.nome)}</td><td>${esc(p.pos)}</td><td>${p.idade}</td><td>${sb ? f1(p.nota) : '€ ' + f1(p.valor / 1e6) + ' mi'}</td><td>${sb ? p.min : (p.contrato || '')}</td></tr>`).join('') : '';
+  $('destaques-nota').textContent = sb ? 'Destaques da Série B de 2026 pela nota média, com 900 minutos ou mais. O Transfermarkt não traz valores confiáveis para esse elenco.' : 'Os seis jogadores mais valiosos do elenco no fim de 2026 (Transfermarkt). Contratações e saídas da janela de janeiro ainda não estão aqui.';
+}
+
 function agenda() {
   const t = $('clube').value;
-  let casa = 0;
   $('agenda').innerHTML = D.rodadas.map(r => {
-    const j = jogoDe(r, t), em = j.mandante === t;
-    if (em) casa++;
-    const pausa = r.rodada === 19 ? ' pausa' : '';
-    return `<tr class="${pausa.trim()}"><td>${r.rodada}</td><td class="l">${esc(r.janela)}</td><td>${em ? 'Casa' : 'Fora'}</td><td class="l">${esc(em ? j.visitante : j.mandante)}</td></tr>`;
+    const j = jogoDe(r, t), em = j.mandante === t, adv = em ? j.visitante : j.mandante;
+    const g = JG[chave(r.rodada, j.mandante, j.visitante)];
+    const p = em ? g.p : [g.p[2], g.p[1], g.p[0]];
+    const pl = em ? g.placar : [g.placar[1], g.placar[0]];
+    const cm = em ? g.copa_m : g.copa_v, n = cm[0] + cm[1];
+    const cop = n >= 0.05 ? `<span class="chip" title="Jogos de copa esperados na semana: ${f2(n)} (continental ${f2(cm[0])}; Copa do Brasil e Supercopa ${f2(cm[1])})">${n >= 0.95 ? '●' : '◐'} ${f1(n)}</span>` : '';
+    const ad = em ? g.copa_v : g.copa_m, nv = ad[0] + ad[1];
+    return `<tr class="${r.rodada === 19 ? 'pausa' : ''}"><td>${r.rodada}</td><td class="l">${esc(r.janela)}</td><td>${em ? 'Casa' : 'Fora'}</td><td class="l">${esc(adv)}${nv >= 0.5 ? ' <span class="chip" title="O adversário tem jogo de copa na semana">copa</span>' : ''}</td>
+     <td class="l"><div class="pbar" title="vitória ${pc(p[0])} · empate ${pc(p[1])} · derrota ${pc(p[2])}"><i style="width:${p[0] * 100}%;background:var(--accent)"></i><i style="width:${p[1] * 100}%;background:#56645f"></i><i style="width:${p[2] * 100}%;background:var(--hot)"></i></div><small style="color:var(--muted)">${pc(p[0])} · ${pc(p[1])} · ${pc(p[2])}</small></td>
+     <td>${pl[0]} x ${pl[1]}</td><td>${cop}</td></tr>`;
   }).join('');
   const ab = jogoDe(D.rodadas[0], t), fe = jogoDe(D.rodadas[37], t);
-  $('agenda-nota').textContent = `Abre ${ab.mandante === t ? 'em casa' : 'fora'} contra ${ab.mandante === t ? ab.visitante : ab.mandante} e fecha ${fe.mandante === t ? 'em casa' : 'fora'} contra ${fe.mandante === t ? fe.visitante : fe.mandante}, em 01/12. A 19ª rodada, em destaque, é a última antes da pausa.`;
+  $('agenda-nota').textContent = `Abre ${ab.mandante === t ? 'em casa' : 'fora'} contra ${ab.mandante === t ? ab.visitante : ab.mandante} e fecha ${fe.mandante === t ? 'em casa' : 'fora'} contra ${fe.mandante === t ? fe.visitante : fe.mandante}, em 01/12. A 19ª rodada, em destaque, é a última antes da pausa. As probabilidades são do jogo isolado, com a semana de copa incluída; o placar provável é o mais frequente, não o esperado.`;
+  ficha(t);
 }
 
 function classicos() {
   $('classicos').innerHTML = D.classicos.map(([a, b, n]) => {
     const jogos = [];
     D.rodadas.forEach(r => r.jogos.forEach(j => {
-      if ((j.mandante === a && j.visitante === b) || (j.mandante === b && j.visitante === a))
-        jogos.push(`rod. ${r.rodada} (${r.janela.slice(0, 5)}): ${esc(j.mandante)}`);
+      if ((j.mandante === a && j.visitante === b) || (j.mandante === b && j.visitante === a)) {
+        const g = JG[chave(r.rodada, j.mandante, j.visitante)];
+        jogos.push(`rod. ${r.rodada} (${r.janela.slice(0, 5)}): ${esc(j.mandante)} <small style="color:var(--muted)">${pc(g.p[0])}·${pc(g.p[1])}·${pc(g.p[2])}</small>`);
+      }
     }));
     return `<tr><td>${esc(n)}</td><td class="l">${jogos[0]}</td><td class="l">${jogos[1]}</td></tr>`;
   }).join('');
-  $('classicos-nota').textContent = 'As rodadas 5 e 24 reúnem vários clássicos de uma vez, com o mando invertido na 24. O mandante aparece depois dos dois pontos.';
+  $('classicos-nota').textContent = 'As rodadas 5 e 24 reúnem vários clássicos de uma vez, com o mando invertido na 24. Depois do mandante: chance de vitória do mandante, empate e vitória do visitante.';
 }
 
 function rodadas() {
   $('rodadas').innerHTML = D.rodadas.map(r =>
-    `<details><summary><b>Rodada ${r.rodada}</b> · ${esc(r.janela)}</summary><table><thead><tr><th>Mandante</th><th>Visitante</th></tr></thead><tbody>` +
-    r.jogos.map(j => `<tr class="${[j.mandante, j.visitante].includes(FOCO) ? 'foco' : ''}"><td>${esc(j.mandante)}</td><td class="l">${esc(j.visitante)}</td></tr>`).join('') +
+    `<details><summary><b>Rodada ${r.rodada}</b> · ${esc(r.janela)}</summary><table><thead><tr><th>Mandante</th><th>Visitante</th><th>Probabilidades (V · E · D)</th><th>Placar provável</th></tr></thead><tbody>` +
+    r.jogos.map(j => { const g = JG[chave(r.rodada, j.mandante, j.visitante)]; return `<tr class="${[j.mandante, j.visitante].includes(FOCO) ? 'foco' : ''}"><td>${esc(j.mandante)}</td><td class="l">${esc(j.visitante)}</td><td class="l">${pc(g.p[0])} · ${pc(g.p[1])} · ${pc(g.p[2])}</td><td>${g.placar[0]} x ${g.placar[1]}</td></tr>`; }).join('') +
     '</tbody></table></details>').join('');
 }
 
-fetch('dados.json', {cache: 'no-cache'}).then(r => r.json()).then(d => {
+/* ---------- simulador ---------- */
+const FIX = new Map();           // índice do jogo -> [gm, gv]
+const TIMES = () => PJ.clubes.map(c => c.nome).sort();
+function randn() { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+function pois(l) { const L = Math.exp(-l); let k = 0, p = 1; do { k++; p *= Math.random(); } while (p > L); return k - 1; }
+
+function desenhaJogos() {
+  const por = {}; PJ.jogos.forEach((g, i) => { (por[g.rod] = por[g.rod] || []).push(i); });
+  $('sim-jogos').innerHTML = Object.entries(por).map(([rod, ids]) => {
+    const janela = PJ.jogos[ids[0]].janela;
+    return `<details data-rod="${rod}"><summary><b>Rodada ${rod}</b> · ${esc(janela)} <span class="nota" id="sim-n${rod}"></span></summary>` + ids.map(i => {
+      const g = PJ.jogos[i];
+      return `<div class="sim-jogo" id="sj${i}"><span class="a">${esc(g.mand)}</span><input type="number" min="0" max="9" id="sa${i}" data-i="${i}"><span>x</span><input type="number" min="0" max="9" id="sb${i}" data-i="${i}"><span>${esc(g.vis)}</span>
+        <span><button data-i="${i}" data-r="V">V</button> <button data-i="${i}" data-r="E">E</button> <button data-i="${i}" data-r="D">D</button> <button data-i="${i}" data-r="X">✕</button></span></div>`;
+    }).join('') + '</details>';
+  }).join('');
+}
+function fixa(i, a, b) {
+  if (a === null) FIX.delete(i); else FIX.set(i, [a, b]);
+  $('sa' + i).value = a === null ? '' : a; $('sb' + i).value = a === null ? '' : b;
+  $('sj' + i).classList.toggle('fixo', a !== null);
+  const rod = PJ.jogos[i].rod, n = [...FIX.keys()].filter(k => PJ.jogos[k].rod === rod).length;
+  $('sim-n' + rod).textContent = n ? `· ${n} fixo${n > 1 ? 's' : ''}` : '';
+}
+function limpaTudo() { [...FIX.keys()].forEach(i => fixa(i, null)); }
+function lerInput(i) {
+  const a = $('sa' + i).value, b = $('sb' + i).value;
+  if (a === '' || b === '') { FIX.delete(i); $('sj' + i).classList.remove('fixo'); } else fixa(i, Math.max(0, Math.min(9, +a | 0)), Math.max(0, Math.min(9, +b | 0)));
+}
+
+async function simular() {
+  const N = 5000, T = 20, J = PJ.jogos.length, nomes = TIMES(), ix = Object.fromEntries(nomes.map((n, i) => [n, i]));
+  const copa = $('sim-copa').checked, sg = PJ.sigma;
+  const mi = PJ.jogos.map(g => ix[g.mand]), vi = PJ.jogos.map(g => ix[g.vis]);
+  const lh = PJ.jogos.map(g => g.lh * (copa ? g.mh : 1)), lv = PJ.jogos.map(g => g.lv * (copa ? g.mv : 1));
+  const cont = Array.from({length: T}, () => new Float64Array(T)), pts = new Float64Array(T);
+  const A = new Float64Array(T), Dd = new Float64Array(T), P = new Float64Array(T), V = new Float64Array(T), S = new Float64Array(T), G = new Float64Array(T);
+  const t0 = performance.now();
+  for (let s = 0; s < N; s++) {
+    for (let t = 0; t < T; t++) { A[t] = Math.exp(sg * randn() - sg * sg / 2); Dd[t] = Math.exp(sg * randn() - sg * sg / 2); P[t] = V[t] = S[t] = G[t] = 0; }
+    for (let j = 0; j < J; j++) {
+      const m = mi[j], v = vi[j]; let a, b; const f = FIX.get(j);
+      if (f) { a = f[0]; b = f[1]; } else { a = pois(lh[j] * A[m] * Dd[v]); b = pois(lv[j] * A[v] * Dd[m]); }
+      G[m] += a; G[v] += b; S[m] += a - b; S[v] += b - a;
+      if (a > b) { P[m] += 3; V[m]++; } else if (a < b) { P[v] += 3; V[v]++; } else { P[m]++; P[v]++; }
+    }
+    const ord = Array.from({length: T}, (_, t) => [t, P[t] * 1e8 + V[t] * 1e6 + (S[t] + 500) * 1e3 + G[t] + Math.random() * 0.5]).sort((x, y) => y[1] - x[1]);
+    ord.forEach(([t], pos) => { cont[t][pos]++; pts[t] += P[t]; });
+    if (s % 500 === 499) { $('sim-status').textContent = ` ${Math.round((s + 1) / N * 100)}%`; await new Promise(r => setTimeout(r)); }
+  }
+  const res = nomes.map((n, t) => {
+    const c = cont[t], soma = (a, b) => { let x = 0; for (let k = a; k <= b; k++) x += c[k]; return x / N; };
+    return {nome: n, pts: pts[t] / N, tit: soma(0, 0), lib: soma(0, 4), sula: soma(5, 10), z4: soma(16, 19)};
+  }).sort((a, b) => b.pts - a.pts);
+  const dp = (x, base) => { const d = (x - base) * 100; return Math.abs(d) < 0.5 ? '' : ` <small class="${d > 0 ? 'pos' : 'neg'}">${d > 0 ? '+' : '−'}${Math.abs(d).toFixed(0)} p.p.</small>`; };
+  $('sim-res').querySelector('tbody').innerHTML = res.map(r => {
+    const b = CL[r.nome], dpts = r.pts - b.pts_esp;
+    return `<tr class="${r.nome === FOCO ? 'foco' : ''}"><td>${esc(r.nome)}</td><td>${f1(r.pts)}${Math.abs(dpts) >= 0.5 ? ` <small class="${dpts > 0 ? 'pos' : 'neg'}">${dpts > 0 ? '+' : '−'}${f1(Math.abs(dpts))}</small>` : ''}</td>
+      <td>${pcs(r.tit)}${dp(r.tit, b.p_titulo)}</td><td>${pcs(r.lib)}${dp(r.lib, b.p_lib)}</td><td>${pcs(r.sula)}${dp(r.sula, b.p_sula)}</td><td>${pcs(r.z4)}${dp(r.z4, b.p_z4)}</td></tr>`;
+  }).join('');
+  $('sim-status').textContent = ` ${N.toLocaleString('pt-BR')} temporadas em ${f1((performance.now() - t0) / 1000)} s · ${FIX.size} resultado${FIX.size === 1 ? '' : 's'} fixo${FIX.size === 1 ? '' : 's'}`;
+}
+
+function simUI() {
+  desenhaJogos();
+  const sel = $('sim-clube'); sel.innerHTML = TIMES().map(n => `<option${n === FOCO ? ' selected' : ''}>${esc(n)}</option>`).join('');
+  $('sim-jogos').addEventListener('input', e => { if (e.target.dataset.i !== undefined && e.target.tagName === 'INPUT') lerInput(+e.target.dataset.i); });
+  $('sim-jogos').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i;
+    const r = b.dataset.r; if (r === 'V') fixa(i, 1, 0); else if (r === 'E') fixa(i, 1, 1); else if (r === 'D') fixa(i, 0, 1); else fixa(i, null);
+  });
+  const vence = filtro => { const t = sel.value; PJ.jogos.forEach((g, i) => { if (!filtro(g, t)) return; if (g.mand === t) fixa(i, 2, 0); else if (g.vis === t) fixa(i, 0, 2); }); };
+  $('sim-vence-casa').onclick = () => vence((g, t) => g.mand === t);
+  $('sim-vence-tudo').onclick = () => vence((g, t) => g.mand === t || g.vis === t);
+  $('sim-vence-1t').onclick = () => vence((g, t) => g.rod <= 19 && (g.mand === t || g.vis === t));
+  $('sim-limpa').onclick = limpaTudo;
+  $('sim-rodar').onclick = async () => { $('sim-rodar').disabled = true; try { await simular(); } finally { $('sim-rodar').disabled = false; } };
+}
+
+/* ---------- modelo ---------- */
+function modeloUI() {
+  const B = PJ.backtest, rot = {
+    freq: 'Chute pela frequência histórica (47% casa, 27% empate, 26% fora)', poisson: 'Poisson de ratings (modelo do Chances do Brasileirão)',
+    logit_base: 'Regressão logística: ratings, Elo, forma', logit_valor: '… + valor de mercado do elenco', logit_valor_cong: '… + valor + semana de copa e descanso',
+    gbm_base: 'LightGBM de resultado: ratings, Elo, forma', gbm_valor: 'LightGBM de resultado + valor de mercado', gbm_tudo: 'LightGBM de resultado + valor + copa + elenco',
+    gbm_gols_valor: 'LightGBM de gols + valor de mercado (modelo final)'};
+  const ordem = ['freq', 'poisson', 'logit_base', 'logit_valor', 'logit_valor_cong', 'gbm_base', 'gbm_valor', 'gbm_tudo', 'gbm_gols_valor'];
+  $('bt').querySelector('tbody').innerHTML = ordem.map(k => `<tr class="${k === 'gbm_gols_valor' ? 'foco' : ''}"><td class="l">${rot[k]}</td><td>${f4(B.estatico[k])}</td><td>${f4(B.dinamico[k])}</td></tr>`).join('');
+  const ganho = (1 - B.estatico.gbm_gols_valor / B.estatico.poisson) * 100;
+  $('bt-nota').innerHTML = `Teste em ${B.n.toLocaleString('pt-BR')} jogos (2021-2026). "Pré-temporada" é o que importa para projetar o campeonato inteiro: os ratings ficam congelados no valor do início do ano. "Semana a semana" atualiza os ratings a cada rodada, como o Chances do Brasileirão faz durante o campeonato. O modelo final reduz o erro em ${f1(ganho)}% sobre o Poisson na pré-temporada.`;
+  $('ml-aviso').innerHTML = `<b>O que o aprendizado de máquina trouxe.</b> Pouco, e é bom saber isso. O ganho de um modelo mais sofisticado sobre o Poisson é pequeno, e o que mais ajudou foi o <b>valor de mercado do elenco atual</b> (de ${f4(B.estatico.logit_base)} para ${f4(B.estatico.logit_valor)} na regressão logística), mais que o algoritmo. O resultado de um jogo de futebol tem muito acaso: o melhor modelo acerta o desfecho em ${(B.acerto_estatico.gbm_gols_valor * 100).toFixed(0)}% dos jogos. Para comparação, o mercado de apostas teve log-loss de 0,998 em 2021-2026 no projeto Previsão e acerto, e usa o que o modelo não tem: escalações, lesões e o dinheiro apostado.`;
+  const V = PJ.validacao, soma = V.brier.soma, rf = V.ref_brier, sr = rf.titulo + rf.g4 + rf.g5 + rf.z4;
+  $('val-txt').innerHTML = `As probabilidades de título, G4, G5 e rebaixamento foram feitas antes de cada campeonato de 2021 a 2026, com modelos que só viam o passado. O erro (Brier somado) foi de ${f4(soma)}, contra ${f4(sr)} de quem trata todos os clubes como iguais: ${((1 - soma / sr) * 100).toFixed(0)}% menos erro. O erro médio na pontuação final de cada clube foi de ${f1(V.rmse_pontos)} pontos, e a incerteza de força entre clubes (σ = ${f2(V.sigma)}) foi escolhida em 2021-2023. Isso dá a ordem de grandeza: um clube projetado com 60 pontos pode terminar com 50 ou com 70.`;
+  const nm = {titulo: 'Título', g4: 'G4', z4: 'Rebaixamento'}, linhas = [];
+  Object.entries(V.calibracao).forEach(([k, fx]) => fx.forEach(r => { if (r.n) linhas.push(`<tr><td class="l">${nm[k]}</td><td>${pc(r.de)} a ${pc(r.ate)}</td><td>${r.n}</td><td>${pc(r.previsto, 1)}</td><td>${pc(r.observado, 1)}</td></tr>`); }));
+  $('cal').querySelector('tbody').innerHTML = linhas.join('');
+  const E = PJ.efeito_copa;
+  $('copa-txt').innerHTML = `Em 2016-2026, cada jogo continental (Libertadores ou Sul-Americana) na semana de um jogo da Série A custou ao clube cerca de <b>${f2(Math.abs(E.cont.beta))} gol de saldo</b> naquela partida (intervalo de 95%: de ${f2(E.cont.ic95[0])} a ${f2(E.cont.ic95[1])}). Para a Copa do Brasil e a Supercopa o efeito estimado é de ${f2(E.cb.beta)} gol (de ${f2(E.cb.ic95[0])} a ${f2(E.cb.ic95[1])}): não dá para distinguir de zero. O efeito é pequeno e incerto, e incluí-lo como variável do modelo não melhorou a previsão de jogo fora da amostra (log-loss ${f4(B.estatico.logit_valor_cong)} contra ${f4(B.estatico.logit_valor)} sem ele). Por isso entra como um ajuste explícito e pequeno nos gols esperados, e você pode desligá-lo no simulador.`;
+  $('copa-premissas').innerHTML = [
+    'Datas confirmadas: Supercopa (24/01), 5ª fase da Copa do Brasil (24/02, 03/03, 17/03 e 21/04), oitavas da Copa do Brasil (12/05, 02/06, 20/06 e 23/06) e grupos da Libertadores e da Sul-Americana (7/04 a 26/05, rodadas semanais).',
+    'Libertadores 2027: Flamengo, Palmeiras, Cruzeiro, Fluminense, Bahia e Grêmio nos grupos; Athletico-PR e Santos na Pré-Libertadores (24/02 e 03/03). Sul-Americana: Bragantino, Vasco, Atlético-MG, São Paulo, Corinthians e Coritiba.',
+    'Premissas minhas, que não vêm da CBF nem da Conmebol: 55% de chance de Athletico-PR e Santos passarem da Pré-Libertadores, 70% de um clube brasileiro passar da fase de grupos da Libertadores e 55% da Sul-Americana, 50% de passar a 5ª fase da Copa do Brasil. As oitavas da Libertadores e da Sul-Americana foram postas em 11 e 18/08 (a imprensa dá "10 a 19 de agosto").',
+    'Ficam de fora quartas, semifinais e final da Copa do Brasil (só se sabe que são em fins de semana) e as fases finais continentais depois das oitavas. Os quatro clubes que subiram também não têm a fase de entrada na Copa do Brasil confirmada.',
+  ].map(x => `<li>${x}</li>`).join('');
+}
+
+fetch('dados.json', {cache: 'no-cache'}).then(r => r.json()).then(async d => {
   D = d;
-  $('atualizado').textContent = 'Atualizado em ' + dataBR(d.gerado_em);
+  PJ = await fetch('projecao.json', {cache: 'no-cache'}).then(r => r.json());
+  PJ.clubes.forEach(c => CL[c.nome] = c); PJ.jogos.forEach(g => JG[chave(g.rod, g.mand, g.vis)] = g);
+  $('atualizado').textContent = 'Atualizado em ' + dataBR(PJ.gerado_em);
   const sel = $('clube');
   sel.innerHTML = d.clubes.map(c => c.nome).sort((a, b) => a.localeCompare(b, 'pt')).map(n => `<option${n === FOCO ? ' selected' : ''}>${esc(n)}</option>`).join('');
-  sel.addEventListener('change', () => { FOCO = sel.value; agenda(); rodadas(); });
-  cabecalho(); clubes(); agenda(); classicos(); rodadas();
-}).catch(() => { $('manchete').textContent = 'Não foi possível carregar os dados'; });
+  sel.addEventListener('change', () => { FOCO = sel.value; agenda(); rodadas(); projecao(); });
+  cabecalho(); clubes(); projecao(); agenda(); classicos(); rodadas(); simUI(); modeloUI();
+}).catch(e => { $('manchete').textContent = 'Não foi possível carregar os dados'; console.error(e); });
 </script>
 <script data-goatcounter="https://1921riuler.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
