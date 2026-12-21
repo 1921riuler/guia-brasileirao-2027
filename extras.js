@@ -8,13 +8,60 @@ const COR_COMP = { 'Série A': 'sa', 'Copa do Brasil': 'cb', 'Libertadores': 'li
 
 async function iniciaExtras() {
   try { EX = await fetch('extras.json', { cache: 'no-cache' }).then(r => r.json()); } catch (e) { console.error(e); }
-  meuTime(); agendaCompleta();
+  meuTime(); agendaCompleta(); comparador();
   document.addEventListener('click', ev => { const e = ev.target.closest('[data-jk]'); if (e) fichaJogo(+e.dataset.jk); });
   $('dlg-jogo').addEventListener('click', ev => { if (ev.target === $('dlg-jogo') || ev.target.closest('.fechar')) $('dlg-jogo').close(); });
 }
 function escolheClube(n, rolarPara) {
   const s = $('clube'); s.value = n; s.dispatchEvent(new Event('change'));
   if (rolarPara) $(rolarPara).scrollIntoView({ behavior: 'smooth' });
+}
+
+
+/* ---------- peças reutilizadas (ficha do jogo e comparador) ---------- */
+function cmpTabela(A, B) {
+  const lin = (rot, va, vb, fmt, maior = true) => { const ba = maior ? va > vb : va < vb, bb = maior ? vb > va : vb < va; return `<tr><td class="${ba ? 'melhor' : ''}">${fmt(va)}</td><th>${rot}</th><td class="${bb ? 'melhor' : ''}">${fmt(vb)}</td></tr>`; };
+  return `<table class="cmp"><tbody>${lin('Valor do elenco', A.valor_m, B.valor_m, v => '€ ' + f1(v) + ' mi')}${lin('Pontos esperados em 2027', A.pts_esp, B.pts_esp, f1)}${lin('Posição média', A.pos_media, B.pos_media, v => f1(v) + 'º', false)}${lin('Elo', A.elo, B.elo, v => Math.round(v))}${lin('Ataque (1,00 = média)', A.ataque, B.ataque, f2)}${lin('Defesa (menor é melhor)', A.defesa, B.defesa, f2, false)}${lin('Chance de título', A.p_titulo, B.p_titulo, pcs)}${lin('Chance de Libertadores', A.p_lib, B.p_lib, pcs)}${lin('Chance de rebaixamento', A.p_z4, B.p_z4, pcs, false)}</tbody></table>`;
+}
+function h2hHtml(mand, vis) {
+  const [x, y] = [mand, vis].sort(), h = EX && EX.confrontos[x + '|' + y];
+  if (!h) return '<p class="nota">Os dois clubes não se enfrentaram nas competições da nossa base (Série A, Copa do Brasil, Libertadores e Sul-Americana, 2015-2026).</p>';
+  const vm = mand === x ? h.a : h.b, vv = mand === x ? h.b : h.a, gm = mand === x ? h.ga : h.gb, gv = mand === x ? h.gb : h.ga;
+  const ult = h.ult.map(u => { const xCasa = u[2] === 1, m = xCasa ? x : y, v = xCasa ? y : x, gh = xCasa ? u[3] : u[4], ga = xCasa ? u[4] : u[3]; const [yy, mm, dd] = u[0].split('-'); return `<tr><td>${dd}/${mm}/${yy}</td><td class="l">${esc(u[1])}</td><td class="l">${T(m)} <b>${gh} x ${ga}</b> ${T(v)}</td></tr>`; }).join('');
+  return `<div class="h2h"><div class="pbar" style="height:12px"><i style="width:${vm / h.n * 100}%;background:var(--accent)"></i><i style="width:${h.e / h.n * 100}%;background:#56645f"></i><i style="width:${vv / h.n * 100}%;background:var(--away)"></i></div>
+      <div class="h2h-n"><span><b>${vm}</b> vitórias do ${esc(mand)}</span><span><b>${h.e}</b> empates</span><span><b>${vv}</b> vitórias do ${esc(vis)}</span></div></div>
+      <p class="nota">${h.n} jogos em 2015-2026 (todas as competições da base); gols: ${esc(mand)} ${gm} x ${gv} ${esc(vis)}.</p>
+      <div class="scroll"><table class="dest"><tbody>${ult}</tbody></table></div>`;
+}
+
+/* ---------- comparador de clubes ---------- */
+let CMP = { a: null, b: null };
+function comparador() {
+  const el = $('comparador-corpo'); if (!el) return;
+  const nomes = PJ.clubes.map(c => c.nome).sort((a, b) => a.localeCompare(b, 'pt'));
+  if (!CMP.a) { CMP.a = FOCO; CMP.b = FOCO === 'Flamengo' ? 'Palmeiras' : (FOCO === 'Palmeiras' ? 'Flamengo' : 'Flamengo'); }
+  const opt = v => nomes.map(n => `<option${n === v ? ' selected' : ''}>${esc(n)}</option>`).join('');
+  el.innerHTML = `<div class="ctl"><label for="cmp-a">Clube</label><select id="cmp-a">${opt(CMP.a)}</select><label for="cmp-b">contra</label><select id="cmp-b">${opt(CMP.b)}</select><button type="button" class="btn" id="cmp-troca" title="Trocar os dois">⇄</button></div><div id="cmp-res"></div>`;
+  const redesenha = () => { CMP.a = $('cmp-a').value; CMP.b = $('cmp-b').value; cmpResultado(); };
+  $('cmp-a').addEventListener('change', redesenha); $('cmp-b').addEventListener('change', redesenha);
+  $('cmp-troca').addEventListener('click', () => { const a = $('cmp-a').value; $('cmp-a').value = $('cmp-b').value; $('cmp-b').value = a; redesenha(); });
+  cmpResultado();
+}
+function cmpResultado() {
+  const a = CMP.a, b = CMP.b, A = CL[a], B = CL[b], el = $('cmp-res');
+  if (a === b) { el.innerHTML = '<p class="nota">Escolha dois clubes diferentes.</p>'; return; }
+  const cab = c => `<div class="fj-time"><img class="e g" src="${escSrc(c)}" alt="" width="64" height="64"><b>${esc(c)}</b></div>`;
+  const anos = [2021, 2022, 2023, 2024, 2025, 2026];
+  const hp = (C, y) => { const v = C.historico[y]; return v ? `${v[0]}º · ${v[1]} pts` : '<span style="color:var(--muted)">Série B</span>'; };
+  const hist = `<table class="cmp"><thead><tr><th>${esc(a)}</th><th></th><th>${esc(b)}</th></tr></thead><tbody>${anos.map(y => `<tr><td>${hp(A, y)}</td><th>${y}</th><td>${hp(B, y)}</td></tr>`).join('')}</tbody></table>`;
+  const jogos = PJ.jogos.filter(g => (g.mand === a && g.vis === b) || (g.mand === b && g.vis === a));
+  const j27 = jogos.map(g => `<button type="button" class="btn" data-jk="${g.k}">Rodada ${g.rod}: ${esc(g.mand)} x ${esc(g.vis)} (${esc(g.janela.slice(0, 5))})</button>`).join(' ');
+  const top = C => (C.destaques || []).slice(0, 3).map(d => `${esc(d.nome)} (€ ${f1(d.valor / 1e6)} mi)`).join(', ');
+  el.innerHTML = `<div class="fj-head" style="grid-template-columns:1fr 1fr">${cab(a)}${cab(b)}</div>${cmpTabela(A, B)}
+    <h4 class="h4c">Mais valiosos do elenco</h4><p class="nota"><b>${esc(a)}:</b> ${top(A)}<br><b>${esc(b)}:</b> ${top(B)}</p>
+    <h4 class="h4c">Posição e pontos nas últimas temporadas</h4>${hist}
+    <h4 class="h4c">Histórico do confronto</h4>${h2hHtml(a, b)}
+    <h4 class="h4c">Os jogos de 2027</h4><p>${j27} <span class="nota">(toque para abrir a ficha do jogo)</span></p>`;
 }
 
 /* ---------- meu time ---------- */
@@ -25,7 +72,8 @@ function meuTime() {
   el.innerHTML = `<img class="e g" src="${escSrc(FOCO)}" alt="" width="64" height="64"><div class="mt-txt"><small>Seu time</small><b>${esc(FOCO)}</b>
     <span>${f1(c.pts_esp)} pontos esperados · ${f1(c.pos_media)}º em média · título ${pcs(c.p_titulo)} · Libertadores ${pcs(c.p_lib)} · rebaixamento ${pcs(c.p_z4)}</span>
     <span>1º jogo: ${casa ? 'em casa' : 'fora'} contra ${T(adv)}, ${esc(r1.janela)} (vitória ${pc(p[0])})</span></div>
-    <div class="mt-bt"><button type="button" class="btn" data-ir="jogos">Agenda e previsão</button><button type="button" class="btn" data-ir="agenda-full">Agenda com as copas</button><button type="button" class="btn" data-ir="insights">Insights</button></div>`;
+    <div class="mt-bt"><button type="button" class="btn" data-ir="jogos">Agenda e previsão</button><button type="button" class="btn" data-ir="agenda-full">Agenda com as copas</button><button type="button" class="btn" data-ir="insights">Insights</button><button type="button" class="btn pri2" id="bt-cartao">Cartão para compartilhar</button></div>`;
+  $('bt-cartao').addEventListener('click', ev => { ev.target.disabled = true; cartao().finally(() => ev.target.disabled = false); });
   el.querySelectorAll('[data-ir]').forEach(b => b.addEventListener('click', () => $(b.dataset.ir).scrollIntoView({ behavior: 'smooth' })));
 }
 
@@ -86,20 +134,8 @@ function baixarIcs(t, E) {
 function fichaJogo(k) {
   const g = PJ.jogos[k], A = CL[g.mand], B = CL[g.vis], dlg = $('dlg-jogo');
   const cp = (cm) => { const n = cm[0] + cm[1]; return n >= 0.05 ? `<span class="chip">${n >= 0.95 ? '●' : '◐'} ${f1(n)} jogo(s) de copa na semana</span>` : '<span class="chip nenhum">sem copa na semana</span>'; };
-  const lin = (rot, va, vb, fmt, maior = true) => { const ba = maior ? va > vb : va < vb, bb = maior ? vb > va : vb < va; return `<tr><td class="${ba ? 'melhor' : ''}">${fmt(va)}</td><th>${rot}</th><td class="${bb ? 'melhor' : ''}">${fmt(vb)}</td></tr>`; };
-  const comp = `<table class="cmp"><tbody>${lin('Valor do elenco', A.valor_m, B.valor_m, v => '€ ' + f1(v) + ' mi')}${lin('Pontos esperados em 2027', A.pts_esp, B.pts_esp, f1)}${lin('Posição média', A.pos_media, B.pos_media, v => f1(v) + 'º', false)}${lin('Elo', A.elo, B.elo, v => Math.round(v))}${lin('Ataque (1,00 = média)', A.ataque, B.ataque, f2)}${lin('Defesa (menor é melhor)', A.defesa, B.defesa, f2, false)}${lin('Chance de título', A.p_titulo, B.p_titulo, pcs)}${lin('Chance de rebaixamento', A.p_z4, B.p_z4, pcs, false)}</tbody></table>`;
-  // histórico do confronto
-  const [x, y] = [g.mand, g.vis].sort(), h = EX && EX.confrontos[x + '|' + y];
-  let hist;
-  if (!h) hist = '<p class="nota">Os dois clubes não se enfrentaram nas competições da nossa base (Série A, Copa do Brasil, Libertadores e Sul-Americana, 2015-2026).</p>';
-  else {
-    const vm = g.mand === x ? h.a : h.b, vv = g.mand === x ? h.b : h.a, gm = g.mand === x ? h.ga : h.gb, gv = g.mand === x ? h.gb : h.ga;
-    const ult = h.ult.map(u => { const xCasa = u[2] === 1, mand = xCasa ? x : y, vis = xCasa ? y : x, gh = xCasa ? u[3] : u[4], ga = xCasa ? u[4] : u[3]; const [yy, mm, dd] = u[0].split('-'); return `<tr><td>${dd}/${mm}/${yy}</td><td class="l">${esc(u[1])}</td><td class="l">${T(mand)} <b>${gh} x ${ga}</b> ${T(vis)}</td></tr>`; }).join('');
-    hist = `<div class="h2h"><div class="pbar" style="height:12px"><i style="width:${vm / h.n * 100}%;background:var(--accent)"></i><i style="width:${h.e / h.n * 100}%;background:#56645f"></i><i style="width:${vv / h.n * 100}%;background:var(--away)"></i></div>
-      <div class="h2h-n"><span><b>${vm}</b> vitórias do ${esc(g.mand)}</span><span><b>${h.e}</b> empates</span><span><b>${vv}</b> vitórias do ${esc(g.vis)}</span></div></div>
-      <p class="nota">${h.n} jogos em 2015-2026 (todas as competições da base); gols: ${esc(g.mand)} ${gm} x ${gv} ${esc(g.vis)}.</p>
-      <div class="scroll"><table class="dest"><tbody>${ult}</tbody></table></div>`;
-  }
+  const comp = cmpTabela(A, B);
+  const hist = h2hHtml(g.mand, g.vis);
   // peso do jogo
   let peso = '';
   if (typeof IN !== 'undefined' && IN && IN.decisivos) {
@@ -124,4 +160,36 @@ function fichaJogo(k) {
   $('fj-a').addEventListener('click', () => { dlg.close(); escolheClube(g.mand, 'jogos'); });
   $('fj-b').addEventListener('click', () => { dlg.close(); escolheClube(g.vis, 'jogos'); });
   dlg.showModal();
+}
+
+/* ---------- cartão para compartilhar ---------- */
+async function cartao() {
+  const c = CL[FOCO], W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const x = cv.getContext('2d');
+  try { await Promise.all(['700 80px "Barlow Condensed"', '600 30px "Inter"', '400 28px "Inter"'].map(f => document.fonts.load(f))); } catch (e) {}
+  const img = await new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = escSrc(FOCO); });
+  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#12231d'); g.addColorStop(1, '#0b1210'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.fillStyle = '#43c493'; x.fillRect(0, 0, W, 10);
+  x.fillStyle = '#9bada6'; x.font = '600 30px Inter, sans-serif'; x.fillText('BRASILEIRÃO 2027 · PROJEÇÃO', 70, 90);
+  if (img) x.drawImage(img, 70, 140, 200, 200);
+  x.fillStyle = '#eaf1ee'; x.font = '700 120px "Barlow Condensed", sans-serif'; x.fillText(FOCO.toUpperCase(), 300, 275);
+  x.fillStyle = '#9bada6'; x.font = '400 30px Inter, sans-serif'; x.fillText(`${f1(c.pos_media)}º colocado em média · valor do elenco € ${f1(c.valor_m)} mi`, 300, 325);
+  const caixas = [['PONTOS ESPERADOS', f1(c.pts_esp), '#eaf1ee'], ['TÍTULO', pcs(c.p_titulo), '#43c493'], ['LIBERTADORES', pcs(c.p_lib), '#6ea8ff'], ['REBAIXAMENTO', pcs(c.p_z4), '#ff8f6b']];
+  caixas.forEach(([r, v, cor], i) => {
+    const bx = 70 + (i % 2) * 480, by = 400 + Math.floor(i / 2) * 230;
+    x.fillStyle = '#141d1a'; x.strokeStyle = '#26332e'; x.lineWidth = 2; x.beginPath(); x.roundRect(bx, by, 450, 200, 20); x.fill(); x.stroke();
+    x.fillStyle = '#9bada6'; x.font = '600 26px Inter, sans-serif'; x.fillText(r, bx + 30, by + 55);
+    x.fillStyle = cor; x.font = '700 110px "Barlow Condensed", sans-serif'; x.fillText(v, bx + 30, by + 160);
+  });
+  // distribuição de posições
+  x.fillStyle = '#eaf1ee'; x.font = '600 30px Inter, sans-serif'; x.fillText('Onde o modelo vê o clube terminar', 70, 925);
+  const mx = Math.max(...c.dist_pos), bw = 44, gap = 6;
+  c.dist_pos.forEach((p, i) => { const h = p / mx * 190, bx = 70 + i * (bw + gap), by = 1160 - h; x.fillStyle = i < 5 ? '#6ea8ff' : i >= 16 ? '#ff8f6b' : '#56645f'; x.fillRect(bx, by, bw, h); x.fillStyle = '#9bada6'; x.font = '400 20px Inter, sans-serif'; x.textAlign = 'center'; x.fillText(i + 1, bx + bw / 2, 1190); x.textAlign = 'left'; });
+  x.fillStyle = '#9bada6'; x.font = '400 24px Inter, sans-serif'; x.fillText('posição final (azul: Libertadores · laranja: rebaixamento)', 70, 1230);
+  x.fillStyle = '#9bada6'; x.font = '400 24px Inter, sans-serif'; x.fillText('Modelo de aprendizado de máquina · 20 mil temporadas simuladas', 70, 1285);
+  x.fillStyle = '#43c493'; x.font = '600 26px Inter, sans-serif'; x.fillText('1921riuler.github.io/guia-brasileirao-2027', 70, 1322);
+  const blob = await new Promise(r => cv.toBlob(r, 'image/png')), nome = 'brasileirao-2027-' + FOCO.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '') + '.png';
+  const arq = new File([blob], nome, { type: 'image/png' });
+  if (navigator.canShare && navigator.canShare({ files: [arq] })) { try { await navigator.share({ files: [arq], title: 'Brasileirão 2027: ' + FOCO, url: location.href.split('#')[0] }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }

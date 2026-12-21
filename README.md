@@ -19,3 +19,9 @@ Para atualizar (dia, horário, estádio, nova versão do PDF): refaça o `tabela
 
 - `extras.json` (gerado por `ins_extras.py`): histórico de confronto direto entre os 20 clubes (Série A, Copa do Brasil, Libertadores e Sul-Americana, 2015-2026) e a agenda de copas de cada clube, com as premissas de `copas2027.py`.
 - `extras.js`: ficha do jogo (clique em qualquer jogo), agenda completa por clube com exportação `.ics` e o cartão "Seu time" (clube guardado no navegador, em `localStorage`).
+
+## Comparador, glossário e cartão
+
+- Comparador de dois clubes (`extras.js`): elenco, projeção, últimas temporadas, histórico do confronto e jogos de 2027.
+- Glossário e perguntas frequentes em `index.html`.
+- Cartão de compartilhamento do clube em foco: gerado no navegador (canvas), sem enviar nada a servidores. `og.png` é a imagem de prévia do link.
